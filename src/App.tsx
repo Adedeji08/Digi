@@ -1,26 +1,53 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+// import Toast from "./components/toast";
+import { useEffect, useMemo } from "react";
+import { useLocation } from "react-router-dom";
+import RoutesWrapper from "./routes/route-wrapper";
+import Navbar from "./components/layouts/navbar";
 
-function App() {
+
+const App: React.FC = () => {
+  const location = useLocation();
+
+
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.substring(1);
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+
+  const navRootes = [
+    "/",
+    "/pricing",
+  ];
+
+  const showOffset = useMemo((): boolean => {
+    let show = false;
+    for (let i = 0; i < navRootes.length; i++) {
+      if (location.pathname === navRootes[i]) {
+        show = true;
+        break;
+      }
+    }
+    return show;
+  }, [location.pathname]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+   
+      <main>
+        {navRootes.includes(location.pathname) && <Navbar />}
+        {showOffset && <div className="h-[80px] w-full"></div>}
+        <RoutesWrapper />
+        {/* <Toast /> */}
+      </main>
   );
-}
+};
 
 export default App;
