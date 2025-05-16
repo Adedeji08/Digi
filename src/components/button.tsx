@@ -36,7 +36,7 @@ const Button = ({
           "w-[75%]": size === "md",
           "w-[50%]": size === "sm",
           "w-full md:w-[50%]": size === "full-half",
-          "text-[#fff] bg-[#3730A3] hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-75":
+          "text-[#fff] bg-[#1C398E] hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-75":
             variant === "primary",
           "text-[#4E4E4E] border border-[#9D9898]": variant === "secondary",
           "text-[##E11D48] bg-[#FFF1F2] border border-[#E11D48]": variant === "tertiary",

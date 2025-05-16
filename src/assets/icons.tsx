@@ -31,3 +31,7 @@ export { ReactComponent as Partner5 } from './images/partner5.svg';
 export { ReactComponent as Partner6 } from './images/partner6.svg';
 export { ReactComponent as Partner7 } from './images/partner7.svg';
 export { ReactComponent as Partner8 } from './images/partner8.svg';
+export { ReactComponent as Recreation } from './images/recreation.svg';
+export { ReactComponent as OpenEye } from './images/openeye.svg';
+export { ReactComponent as CloseEye } from './images/closeeye.svg';
+export { ReactComponent as GoogleIcon } from './images/google.svg';
