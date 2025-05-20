@@ -26,7 +26,7 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
     userRole === "learner" ? educationLevel !== "" : audienceSize !== "";
 
   return (
-    <div className="w-[65%] mx-auto">
+    <div className="md:w-[75%] mx-auto">
       <h1 className="text-[24px] text-[#1F2937] font-bold">
         {userRole === "learner"
           ? "What's your highest level of education?"
@@ -57,7 +57,7 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
         </>
       ) : (
         <>
-          <p className="text-center mb-6 text-gray-600">
+          <p className=" mb-6 text-gray-600">
             Knowing if you have an audience helps us support your course launch.
           </p>
 

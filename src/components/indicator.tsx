@@ -18,9 +18,9 @@ const Indicator = ({
     : ["Role", "Experience", "Content", "Audience"];
 
   return (
-    <div className="flex justify-center mt-8">
+    <div className="overflow-x-auto md:mx-0 mx-4 flex justify-center mt-8">
       <div className="bg-[#B4F33F] w-full max-w-3xl h-[40px] rounded-md flex items-center justify-center">
-        <div className="flex gap-8 items-center px-4">
+        <div className="flex md:gap-8 items-center px-4">
           {steps.map((stepName, index) => {
             // Calculate step number (1-based index)
             const stepNumber = index + 1;

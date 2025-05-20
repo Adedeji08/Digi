@@ -218,7 +218,7 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
 
   return (
     <div className="mx-auto">
-      <h1 className="text-2xl font-bold text-left mb-8">
+      <h1 className="text-2xl font-bold text-left mb-1">
         {userRole === "learner"
           ? "What are you interested in learning?"
           : "How much of a video pro are you?"}
@@ -240,7 +240,7 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="grid md:grid-cols-3 grid-cols-1 gap-3 mb-6">
             {interests.map((option) => (
               <button
                 key={option.key}
