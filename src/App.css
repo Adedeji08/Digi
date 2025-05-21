@@ -31,3 +31,10 @@
   );
 }
 
+.recreation{
+  background: linear-gradient(to bottom,
+      #D4E2FA,
+      #D6EAF0,
+      #D9F4E4
+      )
+}

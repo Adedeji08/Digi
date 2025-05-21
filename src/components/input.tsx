@@ -119,7 +119,7 @@ const Input = forwardRef(
             id={label}
             placeholder={placeholder}
             className={classNames(
-              "text-field w-full h-[40px] border text-[#1F2937] focus:border-[#60A5FA] focus:shadow-[#3B82F640]/25  p-4 rounded-md outline-none text-[12px] md:text-[14px]",
+              "text-field w-full h-[40px] border font-medium text-[#1F2937] focus:border-[#60A5FA] focus:shadow-[#3B82F640]/25  p-4 rounded-md outline-none text-[12px] md:text-[14px]",
               {
                 "text-style": useOCRFont,
                 "bg-[#F9FAFB]": variant === "secondary",
