@@ -10,7 +10,7 @@ const Navbar = () => {
   const isLoggedIn = localStorage.getItem("token");
   const location = useLocation();
   const pathname = location.pathname;
-  const logoLink = isLoggedIn ? "/overview" : "/";
+  const logoLink = isLoggedIn ? "/dashboard" : "/";
   const [isNavOpen, setIsNavOpen] = useState(false);
 
   const mobileNavHandler = () => {
@@ -34,7 +34,7 @@ const Navbar = () => {
   
     {
       name: "Explore",
-      href: "/explore",
+      href: "/#explore",
     },
     {
       name: "Pricing",

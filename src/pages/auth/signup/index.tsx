@@ -6,14 +6,16 @@ import Input from "../../../components/input";
 import { Controller, useForm } from "react-hook-form";
 import { showToast } from "../../../components/toast";
 import useRequest from "../../../components/hooks/use-req";
-import { CloseEye, GoogleIcon, OpenEye } from "../../../assets/icons";
+import { CloseEye, OpenEye } from "../../../assets/icons";
 import Button from "../../../components/button";
+import { ClockLoader } from "react-spinners";
 
 const SignUp: React.FC = () => {
   const [viewPassword, setViewPassword] = useState(false);
   const navigate = useNavigate();
-  const { handleSubmit, control, setValue } = useForm();
-  const { loading, makeRequest } = useRequest("/auth/login", "POST");
+  const { handleSubmit, control } = useForm();
+  
+  const { loading, makeRequest } = useRequest("/auth/register", "POST");
 
   const handleShowPassword = () => {
     setViewPassword((previousValue): boolean => !previousValue);
@@ -28,17 +30,18 @@ const SignUp: React.FC = () => {
   const handleSignup = handleSubmit(async (formData) => {
     const user = {
       email: formData.email,
+      fullname: formData.fullname,
       password: formData.password,
     };
     const [response] = await makeRequest(user);
     if (response.status) {
-      localStorage.setItem("token", response.data?.token);
+      localStorage.setItem("token", response?.token);
       showToast(response.message, true, {
         position: "top-right",
       });
-      navigate("/");
+      navigate("/usage");
     } else {
-      showToast(response?.message || "Login failed", false, {
+      showToast(response?.error || "Sign Up failed", false, {
         position: "top-right",
       });
     }
@@ -163,14 +166,17 @@ const SignUp: React.FC = () => {
                   variant="primary"
                   className="w-full"
                   type="submit"
-                  href="/usage"
                 >
-                  Continue
+                  {loading ? (
+                    <ClockLoader color="#ffffff" loading={loading} size={20} />
+                  ) : (
+                    "Continue"
+                  )}
                 </Button>
               </div>
             </form>
 
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-[#CBD5E1]"></div>
@@ -184,7 +190,7 @@ const SignUp: React.FC = () => {
                 <GoogleIcon />
                 Continue with Google
               </button>
-            </div>
+            </div> */}
 
             <div className="mt-8 text-center">
               <p className="text-[14px] text-[#4B5563]">

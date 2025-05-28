@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../../../components/header";
 import SideImage from "../../../components/side-component";
 import Input from "../../../components/input";
@@ -9,15 +9,16 @@ import useRequest from "../../../components/hooks/use-req";
 import Button from "../../../components/button";
 import { CloseEye, OpenEye } from "../../../assets/icons";
 import PasswordCriteria from "../password-criteria";
+import { ClockLoader } from "react-spinners";
 
 const ResetPassword: React.FC = () => {
-  const { id } = useParams();
-  const { handleSubmit, control, setValue, watch } = useForm();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token");
+  const { handleSubmit, control, watch } = useForm();
 
   const [viewPassword, setViewPassword] = useState(false);
   const [confirmViewPassword, setConfirmViewPassword] = useState(false);
-  const password = watch("password");
-  const confirmPassword = watch("confirmPassword");
+  const password = watch("newPassword");
 
   const handleShowPassword = () => setViewPassword((prev) => !prev);
   const handleConfirmShowPassword = () =>
@@ -27,18 +28,19 @@ const ResetPassword: React.FC = () => {
   };
   const navigate = useNavigate();
 
-  const { loading, makeRequest } = useRequest("/forgot-password", "POST");
-
+  const { loading, makeRequest } = useRequest(`/auth/reset-password`, "POST", {
+    Authorization: `Bearer ${token}`,
+  });
   const handleResetPassword = handleSubmit(async (formData) => {
-    const user = {
-      email: formData.email,
+    const reset = {
+      newPassword: formData.newPassword,
     };
-    const [response] = await makeRequest(user);
+    const [response] = await makeRequest(reset);
     if (response.status) {
       showToast(response.message, true, {
         position: "top-right",
       });
-      navigate("/");
+      navigate("/signin");
     } else {
       showToast(response?.message || "Login failed", false, {
         position: "top-right",
@@ -59,7 +61,7 @@ const ResetPassword: React.FC = () => {
         <SideImage />
 
         {/* Right side - Sign up form */}
-        <div className="w-full px-4 md:px-12 -mt-36 flex items-center">
+        <div className="w-full px-4 md:px-12 mt-10 lg:-mt-36 flex items-center">
           <div className="w-full max-w-md mx-auto">
             <div className="mb-28 text-center">
               <h1 className="text-[24px] font-semibold text-[#1F2937]">
@@ -70,11 +72,11 @@ const ResetPassword: React.FC = () => {
               </p>
             </div>
 
-            <form className="flex flex-col gap-4 md:gap-6 -mt-20">
+            <form className="flex flex-col gap-4 md:gap-6 -mt-20" onSubmit={handleResetPassword}>
               {/* Password */}
               <div className="w-full">
                 <Controller
-                  name="password"
+                  name="newPassword"
                   control={control}
                   rules={{
                     required: "Password is required",
@@ -153,7 +155,11 @@ const ResetPassword: React.FC = () => {
                 className="w-full mt-5"
                 type="submit"
               >
-                Reset
+                {loading ? (
+                  <ClockLoader color="#ffffff" loading={loading} size={20} />
+                ) : (
+                  "Reset"
+                )}
               </Button>
             </form>
           </div>
