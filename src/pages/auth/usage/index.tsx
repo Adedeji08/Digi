@@ -6,11 +6,33 @@ import StepOne from "../../../components/usage/step-one";
 import StepTwo from "../../../components/usage/step-two";
 import StepThree from "../../../components/usage/step-three";
 import StepFour from "../../../components/usage/step-four";
+import { showToast } from "../../../components/toast";
+import { useNavigate } from "react-router-dom";
+import useRequest from "../../../components/hooks/use-req";
 
 const Usage = () => {
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState("forward");
   const [userRole, setUserRole] = useState(null);
+
+  // State to collect all the required data
+  const [userData, setUserData] = useState({
+    role: "",
+    // Learner fields
+    goals: [],
+    interests: [],
+    education: "",
+    // Educator fields
+    experience: "",
+    content: "",
+    audience: "",
+  });
+
+  const navigate = useNavigate();
+  const userToken = localStorage.getItem("token");
+  const { makeRequest, loading } = useRequest("/auth/user-background", "POST", {
+    Authorization: `Bearer ${userToken}`,
+  });
 
   const handleNextStep = () => {
     setDirection("forward");
@@ -31,8 +53,51 @@ const Usage = () => {
     setStep(newStep);
   };
 
+  // Update user data handler
+  const handleUpdateUserData = (key: any, value: any) => {
+    setUserData((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  // Handle final submission
+  const handleUsage = async () => {
+    let payload;
+
+    if (userRole === "learner") {
+      payload = {
+        role: userData.role,
+        goals: userData.goals,
+        interests: userData.interests,
+        education: userData.education,
+      };
+    } else {
+      payload = {
+        role: userData.role,
+        experience: userData.experience,
+        content: userData.content,
+        audience: userData.audience,
+      };
+    }
+
+    const [response] = await makeRequest(payload);
+
+    if (response.status) {
+      showToast(response.message, true, {
+        position: "top-right",
+      });
+      navigate("/dashboard");
+    } else {
+      showToast(response?.message || "Setup failed", false, {
+        position: "top-right",
+      });
+    }
+  };
+
   const handleSelectRole = (role: any) => {
     setUserRole(role);
+    handleUpdateUserData("role", role === "learner" ? "learner" : "educator");
   };
 
   const variants = {
@@ -57,7 +122,7 @@ const Usage = () => {
       <Header />
 
       {/* Main Content */}
-      <main className="flex-grow  flex flex-col">
+      <main className="flex-grow flex flex-col">
         {/* Indicator */}
         {userRole && (
           <Indicator step={step} setStep={handleSetStep} userRole={userRole} />
@@ -87,6 +152,8 @@ const Usage = () => {
                 {step === 2 && (
                   <StepTwo
                     userRole={userRole}
+                    userData={userData}
+                    onUpdateData={handleUpdateUserData}
                     onNext={handleNextStep}
                     onBack={handlePrevStep}
                   />
@@ -95,6 +162,8 @@ const Usage = () => {
                 {step === 3 && (
                   <StepThree
                     userRole={userRole}
+                    userData={userData}
+                    onUpdateData={handleUpdateUserData}
                     onNext={handleNextStep}
                     onBack={handlePrevStep}
                   />
@@ -103,8 +172,11 @@ const Usage = () => {
                 {step === 4 && (
                   <StepFour
                     userRole={userRole}
+                    userData={userData}
+                    onUpdateData={handleUpdateUserData}
                     onBack={handlePrevStep}
-                    onFinish={() => console.log("Finished")}
+                    onFinish={handleUsage}
+                    loading={loading}
                   />
                 )}
               </motion.div>

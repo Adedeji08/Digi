@@ -8,11 +8,12 @@ import { showToast } from "../../../components/toast";
 import useRequest from "../../../components/hooks/use-req";
 import { CloseEye, GoogleIcon, OpenEye } from "../../../assets/icons";
 import Button from "../../../components/button";
+import { ClockLoader } from "react-spinners";
 
 const SignIn: React.FC = () => {
   const [viewPassword, setViewPassword] = useState(false);
   const navigate = useNavigate();
-  const { handleSubmit, control, setValue } = useForm();
+  const { handleSubmit, control } = useForm();
   const { loading, makeRequest } = useRequest("/auth/login", "POST");
 
   const handleShowPassword = () => {
@@ -32,11 +33,11 @@ const SignIn: React.FC = () => {
     };
     const [response] = await makeRequest(user);
     if (response.status) {
-      localStorage.setItem("token", response.data?.token);
+      localStorage.setItem("token", response?.token);
       showToast(response.message, true, {
         position: "top-right",
       });
-      navigate("/");
+      navigate("/dashboard");
     } else {
       showToast(response?.message || "Login failed", false, {
         position: "top-right",
@@ -140,14 +141,17 @@ const SignIn: React.FC = () => {
                   variant="primary"
                   className="w-full"
                   type="submit"
-                  href="/usage"
                 >
-                  Continue
+                  {loading ? (
+                    <ClockLoader color="#ffffff" loading={loading} size={20} />
+                  ) : (
+                    "Continue"
+                  )}
                 </Button>
               </div>
             </form>
 
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-[#CBD5E1]"></div>
@@ -161,7 +165,7 @@ const SignIn: React.FC = () => {
                 <GoogleIcon />
                 Continue with Google
               </button>
-            </div>
+            </div> */}
 
             <div className="mt-8 text-center">
               <p className="text-[14px] text-[#4B5563]">

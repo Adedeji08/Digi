@@ -6,13 +6,14 @@ import Usage from "../pages/auth/usage";
 import SignIn from "../pages/auth/signin";
 import ForgotPassword from "../pages/auth/forgot-password";
 import ResetPassword from "../pages/auth/reset-password";
-
+import MainRoutes from "./main-routes";
+import Landing from "./landing";
 // ================|| ROUTING RENDER ||================ //
 
 export default function ThemeRoutes() {
   return useRoutes([
-    // Landing,
-    // ...MainRoutes,
+    Landing,
+    ...MainRoutes,
     {
       path: "/",
       element: <LandingPage />,
@@ -30,7 +31,7 @@ export default function ThemeRoutes() {
       element: <ForgotPassword />,
     },
     {
-      path: "/reset-password/:id",
+      path: "/reset-password",
       element: <ResetPassword />,
     },
     {

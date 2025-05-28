@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import classNames from "classnames"; // optional, for cleaner class handling
 
-const StepTwo = ({ onNext, onBack, userRole }: any) => {
-  const [selected, setSelected] = useState<string | null>(null);
-
+const StepTwo = ({ userRole, userData, onUpdateData, onNext, onBack }: any) => {
+  const [selectedGoals, setSelectedGoals] = useState(userData.goals || []);
+  const [selectedExperience, setSelectedExperience] = useState(
+    userData.experience || ""
+  );
   const learnerOptions = [
     {
       key: "skill_up",
@@ -94,15 +96,32 @@ const StepTwo = ({ onNext, onBack, userRole }: any) => {
     "Other",
   ];
 
-  const handleSelection = (value: string) => {
-    setSelected(value);
+  const handleLearnerSelection = (value: string) => {
+    setSelectedGoals((prev: any) => {
+      if (prev.includes(value)) {
+        return prev.filter((item: any) => item !== value);
+      } else {
+        return [...prev, value];
+      }
+    });
+  };
+  const handleEducatorSelection = (value: string) => {
+    setSelectedExperience(value);
   };
 
+  const isContinueDisabled =
+    userRole === "learner" ? selectedGoals.length === 0 : !selectedExperience;
+
   const handleContinue = () => {
-    if (selected) {
-      onNext(selected);
+    if (userRole === "learner") {
+      onUpdateData("goals", selectedGoals);
+    } else {
+      onUpdateData("experience", selectedExperience);
     }
+    onNext();
   };
+
+  console.log(userData, "userData");
 
   return (
     <div>
@@ -122,10 +141,10 @@ const StepTwo = ({ onNext, onBack, userRole }: any) => {
           ? learnerOptions.map((option) => (
               <button
                 key={option.key}
-                onClick={() => handleSelection(option.key)}
+                onClick={() => handleLearnerSelection(option.key)}
                 className={classNames(
                   "flex items-start gap-4 w-full px-4 py-3 border text-[#4A5565] text-[14px] rounded-[8px] text-left transition",
-                  selected === option.key
+                  selectedGoals.includes(option.key) // Check if array includes this option
                     ? "border-blue-600 bg-[#EEF2FF]"
                     : "border-[#E2E8F0] hover:border-blue-500"
                 )}
@@ -140,10 +159,10 @@ const StepTwo = ({ onNext, onBack, userRole }: any) => {
           : educatorOptions.map((label) => (
               <button
                 key={label}
-                onClick={() => handleSelection(label)}
+                onClick={() => handleEducatorSelection(label)}
                 className={classNames(
                   "w-full px-4 py-3 border text-[#4A5565] text-[14px] rounded-[8px] text-left transition",
-                  selected === label
+                  selectedGoals === label
                     ? "border-blue-600 bg-blue-50"
                     : "border-[#E2E8F0] hover:border-blue-500"
                 )}
@@ -162,13 +181,12 @@ const StepTwo = ({ onNext, onBack, userRole }: any) => {
         </button>
         <button
           onClick={handleContinue}
-          disabled={!selected}
-          className={classNames(
-            "px-6 py-2 rounded-md text-white transition",
-            selected
-              ? "bg-[#1C398E] hover:bg-blue-700"
-              : "bg-blue-300 cursor-not-allowed"
-          )}
+          disabled={isContinueDisabled}
+          className={`px-6 py-2 rounded-lg ${
+            !isContinueDisabled
+              ? "bg-blue-600 text-white hover:bg-blue-700"
+              : "bg-gray-300 text-gray-500 cursor-not-allowed"
+          }`}
         >
           Continue
         </button>
