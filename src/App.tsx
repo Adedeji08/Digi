@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import RoutesWrapper from "./routes/route-wrapper";
 import Navbar from "./components/layouts/navbar";
+import Toast from "./components/toast";
 
 
 const App: React.FC = () => {
@@ -45,7 +46,7 @@ const App: React.FC = () => {
         {navRootes.includes(location.pathname) && <Navbar />}
         {showOffset && <div className="h-[80px] w-full"></div>}
         <RoutesWrapper />
-        {/* <Toast /> */}
+        <Toast />
       </main>
   );
 };
