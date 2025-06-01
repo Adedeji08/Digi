@@ -33,6 +33,16 @@ const SignIn: React.FC = () => {
     };
     const [response] = await makeRequest(user);
     if (response.status) {
+      if (!response.userResponse?.is_admin_verified) {
+        showToast(
+          "Your account has not been verified by an admin. Contact your admin for access",
+          false,
+          {
+            position: "top-right",
+          }
+        );
+        return;
+      }
       localStorage.setItem("token", response?.token);
       showToast(response.message, true, {
         position: "top-right",

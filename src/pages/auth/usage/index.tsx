@@ -87,7 +87,7 @@ const Usage = () => {
       showToast(response.message, true, {
         position: "top-right",
       });
-      navigate("/dashboard");
+      navigate("/signin");
     } else {
       showToast(response?.message || "Setup failed", false, {
         position: "top-right",
