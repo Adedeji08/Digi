@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { showToast } from "../toast";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL ||
-  "https://staging-vendstash.mitochronhub.com";
+  process.env.REACT_APP_BACKEND_URL || "http://54.171.77.188/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(

@@ -16,7 +16,7 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
       setHasShownToast(true);
     }
     if (isLoggedIn && window.location.pathname === "/") {
-      navigate("/overview", { replace: true });
+      navigate("/dashboard", { replace: true });
     }
   }, [isLoggedIn, navigate, hasShownToast]);
 

@@ -1,8 +1,8 @@
 // StepFour.tsx
 import { useState } from "react";
 
-const StepFour = ({ onNext, onBack, userRole }: any) => {
-  const [educationLevel, setEducationLevel] = useState<string>("");
+const StepFour = ({ onBack, userRole, userData, onUpdateData, onFinish, loading }:any) => {
+  const [educationLevel, setEducationLevel] = useState(userData.education || "");
   const [audienceSize, setAudienceSize] = useState<string>("");
 
   const educationOptions = [
@@ -22,9 +22,28 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
     "I have a sizeable following",
   ];
 
-  const canProceed =
-    userRole === "learner" ? educationLevel !== "" : audienceSize !== "";
+ const handleEducationSelect = (education:any) => {
+    setEducationLevel(education);
+    onUpdateData('education', education);
+  };
 
+   const handleAudienceSelect = (audience:any) => {
+    setAudienceSize(audience);
+    onUpdateData('audience', audience);
+  };
+
+  const handleFinish = () => {
+    if (userRole === "learner" && educationLevel) {
+      onFinish();
+    } else if (userRole === "educator" && audienceSize) {
+      // For educators, you might want to store audience size in a different field
+      // or modify the payload structure as needed
+      onFinish();
+    }
+  };
+    console.log(userData, 'userData')
+
+  const canProceed = userRole === "learner" ? educationLevel !== "" : audienceSize !== "";
   return (
     <div className="md:w-[75%] mx-auto">
       <h1 className="text-[24px] text-[#1F2937] font-bold">
@@ -43,7 +62,7 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
             {educationOptions.map((option) => (
               <button
                 key={option}
-                onClick={() => setEducationLevel(option)}
+                onClick={() => handleEducationSelect(option)}
                 className={`w-full p-3 text-[#4A5565] text-[14px] text-left rounded-md border ${
                   educationLevel === option
                     ? "bg-blue-100 border-blue-500"
@@ -65,7 +84,7 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
             {audienceOptions.map((option) => (
               <button
                 key={option}
-                onClick={() => setAudienceSize(option)}
+               onClick={() => handleAudienceSelect(option)}
                 className={`w-full p-3 text-left rounded-md border ${
                   audienceSize === option
                     ? "bg-blue-100 border-blue-500"
@@ -86,16 +105,16 @@ const StepFour = ({ onNext, onBack, userRole }: any) => {
         >
           Back
         </button>
-        <button
-          onClick={onNext}
-          disabled={!canProceed}
-          className={`px-6 py-2 rounded-md ${
-            canProceed
-              ? "bg-[#1C398E] text-white hover:bg-blue-700"
+         <button
+          onClick={handleFinish}
+          disabled={!canProceed || loading}
+          className={`px-6 py-2 rounded-lg ${
+            canProceed && !loading
+              ? "bg-blue-600 text-white hover:bg-blue-700"
               : "bg-gray-300 text-gray-500 cursor-not-allowed"
           }`}
         >
-          {userRole === "learner" ? "Finish" : "Finish"}
+          {loading ? "Setting up..." : "Finish"}
         </button>
       </div>
     </div>

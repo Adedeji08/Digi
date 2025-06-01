@@ -7,11 +7,12 @@ import { Controller, useForm } from "react-hook-form";
 import { showToast } from "../../../components/toast";
 import useRequest from "../../../components/hooks/use-req";
 import Button from "../../../components/button";
+import { ClockLoader } from "react-spinners";
 
 const ForgotPassword: React.FC = () => {
   const navigate = useNavigate();
-  const { handleSubmit, control, setValue } = useForm();
-  const { loading, makeRequest } = useRequest("/forgot-password", "POST");
+  const { handleSubmit, control } = useForm();
+  const { loading, makeRequest } = useRequest("/auth/forgot-password", "POST");
 
   const handleForgotPassword = handleSubmit(async (formData) => {
     const user = {
@@ -22,7 +23,7 @@ const ForgotPassword: React.FC = () => {
       showToast(response.message, true, {
         position: "top-right",
       });
-      navigate("/");
+      navigate("/reset-password");
     } else {
       showToast(response?.message || "Login failed", false, {
         position: "top-right",
@@ -43,7 +44,7 @@ const ForgotPassword: React.FC = () => {
         <SideImage />
 
         {/* Right side - Sign up form */}
-        <div className="w-full px-4 md:px-12 -mt-60 flex items-center">
+        <div className="w-full px-4 md:px-12 lg:-mt-60 mt-10 flex items-center">
           <div className="w-full max-w-md mx-auto">
             <div className="mb-28 text-center">
               <h1 className="text-[24px] font-semibold text-[#1F2937]">
@@ -85,7 +86,11 @@ const ForgotPassword: React.FC = () => {
                   className="w-full"
                   type="submit"
                 >
-                  Continue
+                  {loading ? (
+                    <ClockLoader color="#ffffff" loading={loading} size={20} />
+                  ) : (
+                    "Continue"
+                  )}
                 </Button>
               </div>
             </form>

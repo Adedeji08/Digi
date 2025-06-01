@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { SearchIcon } from "../../assets/icons";
 
-const StepThree = ({ onNext, onBack, userRole }: any) => {
-  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
-  const [videoProficiency, setVideoProficiency] = useState<string>("");
+const StepThree = ({
+  userRole,
+  userData,
+  onUpdateData,
+  onNext,
+  onBack,
+}: any) => {
+  const [selectedInterests, setSelectedInterests] = useState(
+    userData.interests || []
+  );
+  const [videoProficiency, setVideoProficiency] = useState(
+    userData.interests || ""
+  );
 
   const interests = [
     {
@@ -194,14 +204,18 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
     },
   ];
 
-  const handleInterestToggle = (interest: string) => {
-    if (selectedInterests.includes(interest)) {
-      setSelectedInterests(
-        selectedInterests.filter((item) => item !== interest)
-      );
-    } else {
-      setSelectedInterests([...selectedInterests, interest]);
-    }
+  const handleInterestToggle = (interest: any) => {
+    const updatedInterests = selectedInterests.includes(interest)
+      ? selectedInterests.filter((i: any) => i !== interest)
+      : [...selectedInterests, interest];
+
+    setSelectedInterests(updatedInterests);
+    onUpdateData("interests", updatedInterests);
+  };
+
+  const handleVideoProficiencyChange = (proficiency: string) => {
+    setVideoProficiency(proficiency);
+    onUpdateData("content", proficiency);
   };
 
   const handleContinue = () => {
@@ -215,6 +229,11 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
     }
     onNext();
   };
+
+    const isContinueDisabled =
+    userRole === "learner" ? selectedInterests.length === 0 : !videoProficiency;
+
+  console.log(userData, "userData");
 
   return (
     <div className="mx-auto">
@@ -298,7 +317,7 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
         </>
       ) : (
         <>
-         <p className="text-[14px] text-[#4B5563] mb-8">
+          <p className="text-[14px] text-[#4B5563] mb-8">
             This helps us see how comfortable you are with video content.
           </p>
 
@@ -311,7 +330,7 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
             ].map((option) => (
               <div
                 key={option}
-                onClick={() => setVideoProficiency(option)}
+                onClick={() => handleVideoProficiencyChange(option)}
                 className={`p-3 border rounded-md cursor-pointer ${
                   videoProficiency === option
                     ? "border-blue-500 bg-blue-50"
@@ -334,12 +353,12 @@ const StepThree = ({ onNext, onBack, userRole }: any) => {
         </button>
         <button
           onClick={handleContinue}
-          className="px-6 py-2 rounded-md bg-[#1C398E] text-white hover:bg-blue-700 flex items-center gap-2"
-          disabled={
-            userRole === "learner"
-              ? selectedInterests.length < 3
-              : !videoProficiency
-          }
+          disabled={isContinueDisabled}
+          className={`px-6 py-2 rounded-lg ${
+            !isContinueDisabled
+              ? "bg-blue-600 text-white hover:bg-blue-700"
+              : "bg-gray-300 text-gray-500 cursor-not-allowed"
+          }`}
         >
           Continue
         </button>
