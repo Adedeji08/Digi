@@ -59,19 +59,21 @@ const Navbar = ({ user }: UserProfile) => {
   };
 
   return (
-    <nav className="top-0 w-[100%] border-b px-4 md:px-5 bg-white z-50 h-[80px] flex justify-between  items-center">
+    <nav className="top-0  border-b px-4 md:px-20 bg-white z-50 py-6 flex justify-between  items-center">
       <div className="relative hidden md:flex gap-3 w-full max-w-md">
-          {!isLoggedIn && (
-        <LogoIcon />
-          )}
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <SearchIcon className="text-gray-400" />
+        {!isLoggedIn && <LogoIcon />}
+
+        <div className="rounded-md border w-full px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300 flex">
+          <span className="mt-1">
+            <SearchIcon />
+          </span>
+
+          <input
+            type="text"
+            placeholder="What do you want to learn?"
+            className="w-full pl-2"
+          />
         </div>
-        <input
-          type="text"
-          placeholder="What do you want to learn?"
-          className="w-full rounded-md border px-10 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300"
-        />
       </div>
 
       <div className="hidden md:flex items-center gap-6">
