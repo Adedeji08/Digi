@@ -1,13 +1,31 @@
-import React from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+
+import Educator from "./educator";
+import Learner from "./learner";
+import { Profile } from "../../components/types";
+import useRequest from "../../components/hooks/use-req";
+
 
 const DashboardOverview = () => {
+  const [user, setUser] = useState<Profile | null>(null);
   const userToken = localStorage.getItem("token");
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const userRole = localStorage.getItem("role");
+
+  const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
+    Authorization: `Bearer ${userToken}`,
+  });
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const [response] = await getProfile();
+      setUser(response?.data);
+    };
+    fetchData();
+  }, []);
+
   return (
-    <div className="flex justify-center h-screen items-center text-center">
-      Dashboard Overview Coming Soon
+    <div className="min-h-screen">
+      {userRole === "learner" ? <Learner profile={user} /> : <Educator profile={user}/>}
     </div>
   );
 };

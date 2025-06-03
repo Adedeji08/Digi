@@ -44,6 +44,7 @@ const SignIn: React.FC = () => {
         return;
       }
       localStorage.setItem("token", response?.token);
+       localStorage.setItem("role", response?.userResponse?.role);
       showToast(response.message, true, {
         position: "top-right",
       });
