@@ -13,9 +13,9 @@ import { Menu, X } from "lucide-react";
 import { signOut } from "../../utils/function";
 import { Profile } from "../types";
 interface UserProfile {
-  user: Profile | null;
+  user?: Profile | null;
 }
-const Navbar  = ({ user }: UserProfile) => {
+const Navbar = ({ user }: UserProfile) => {
   const navigate = useNavigate();
   const [height, setHeight] = useState("80px");
   const isLoggedIn = localStorage.getItem("token");
@@ -59,8 +59,9 @@ const Navbar  = ({ user }: UserProfile) => {
   };
 
   return (
-    <nav className="fixed top-0 w-full border-b bg-white px-4 md:px-3 lg:px-[2rem] z-50 h-[80px] flex gap-72 items-center ">
-      <div className="relative hidden md:flex w-full max-w-md">
+    <nav className="fixed top-0 w-full border-b bg-white px-4 md:px-3 lg:px-[6rem] z-50 h-[80px] flex justify-between items-center ">
+      <div className="relative hidden md:flex gap-3 w-full max-w-md">
+        {!isLoggedIn && <LogoIcon />}
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <SearchIcon className="text-gray-400" />
         </div>
@@ -155,13 +156,13 @@ const Navbar  = ({ user }: UserProfile) => {
               >
                 <div className="w-8 h-8 rounded-full bg-[#4A90E2] text-white flex items-center justify-center text-sm font-semibold">
                   <span className="text-white text-sm font-medium">
-                  {user?.fullname
-                    ?.split(" ")
-                    .map((n) => n[0])
-                    .join("")
-                    .toUpperCase()
-                    .slice(0, 2)}
-                </span>
+                    {user?.fullname
+                      ?.split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .toUpperCase()
+                      .slice(0, 2)}
+                  </span>
                 </div>
                 <span className="hidden lg:inline text-sm font-medium text-gray-900">
                   {user?.fullname}

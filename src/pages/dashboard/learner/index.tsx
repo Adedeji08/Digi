@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Calendar, Clock, TrendingUp, BarChart3, Target } from "lucide-react";
+import { Calendar, Clock } from "lucide-react";
 import { Profile } from "../../../components/types";
 import {
   BlankIcon,

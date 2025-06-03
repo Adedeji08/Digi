@@ -43,7 +43,7 @@ const App: React.FC = () => {
   return (
    
       <>
-        {/* {navRootes.includes(location.pathname) && <Navbar />} */}
+        {navRootes.includes(location.pathname) && <Navbar />}
         {showOffset && <div className="h-[80px] w-full"></div>}
         <RoutesWrapper />
         <Toast />
