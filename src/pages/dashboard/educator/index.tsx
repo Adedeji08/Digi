@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import {
-  Clock,
-} from "lucide-react";
+import { Clock } from "lucide-react";
 import { Profile } from "../../../components/types";
 import Aare from "../../../assets/images/educator/Aare.svg";
 import {
@@ -13,6 +11,7 @@ import {
   TViews,
   ViewIcon,
 } from "../../../assets/icons";
+import CourseListing from "../../../components/dashboard/learners/course-card";
 interface UserProfile {
   profile: Profile | null;
 }
@@ -86,7 +85,7 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
+      <div className="lg:grid lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-xl p-6 shadow-sm border">
           <div className="flex justify-between items-center gap-3 mb-2">
             <span className="text-sm text-gray-600">Total students</span>
@@ -126,9 +125,9 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Upcoming Live Classes */}
-        <div className="bg-white rounded-xl p-6 shadow-sm border">
+        <div className="bg-white col-span-2 rounded-xl p-6 shadow-sm border">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-gray-900">
               Upcoming live classes
@@ -190,13 +189,13 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
         </div>
 
         {/* Performance Highlights */}
-        <div className="bg-white rounded-xl p-6 shadow-sm border">
+        <div className="bg-[#F8FAFC] col-span-1 rounded-xl p-6 shadow-sm border">
           <h3 className="text-lg font-semibold text-gray-900 mb-6">
             Performance highlights
           </h3>
 
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex bg-white p-2 border items-center gap-3">
               <TopIcon />
               <div className="flex-1">
                 <p className="text-sm text-gray-500">
@@ -208,7 +207,7 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex bg-white border p-2 items-center gap-3">
               <ViewIcon />
               <div className="flex-1">
                 <p className="text-sm text-gray-500">
@@ -220,7 +219,7 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex bg-white p-2 border items-center gap-3">
               <RateIcon />
               <div className="flex-1">
                 <p className="text-sm text-gray-500">Average completion rate</p>
@@ -229,6 +228,9 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="lg:w-[68%]">
+        <CourseListing />
       </div>
     </div>
   );

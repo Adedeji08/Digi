@@ -59,9 +59,11 @@ const Navbar = ({ user }: UserProfile) => {
   };
 
   return (
-    <nav className="fixed top-0 w-full border-b bg-white px-4 md:px-3 lg:px-[6rem] z-50 h-[80px] flex justify-between items-center ">
+    <nav className="top-0 w-[100%] border-b px-4 md:px-5 bg-white z-50 h-[80px] flex justify-between  items-center">
       <div className="relative hidden md:flex gap-3 w-full max-w-md">
-        {!isLoggedIn && <LogoIcon />}
+          {!isLoggedIn && (
+        <LogoIcon />
+          )}
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <SearchIcon className="text-gray-400" />
         </div>

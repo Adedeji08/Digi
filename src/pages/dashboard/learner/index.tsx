@@ -12,48 +12,10 @@ import {
 } from "../../../assets/icons";
 import StarImage from "../../../assets/images/Learner/star.svg";
 import { Link } from "react-router-dom";
-import CourseCard, { Course } from "../../../components/dashboard/learners/course-card";
-
+import CourseListing from "../../../components/dashboard/learners/course-card";
 interface UserProfile {
   profile: Profile | null;
 }
-
-
-const courses: Course[] = [
-  {
-    id: 1,
-    providerLogo: "S",
-    providerName: "Surfspot",
-    title: "Full Stack Development with MERN",
-    instructor: "Amina Diallo",
-    rating: 4.6,
-    level: "Beginner",
-    duration: 6,
-    type: "Professional Certificate"
-  },
-  {
-    id: 2,
-    providerLogo: "T",
-    providerName: "Tech4Africa",
-    title: "Responsive Web Design",
-    instructor: "Kwame Osei",
-    rating: 4.9,
-    level: "Intermediate",
-    duration: null,
-    type: "Course" // This must exactly match one of the CourseType values
-  },
-  {
-    id: 3,
-    providerLogo: "S",
-    providerName: "Surfspot",
-    title: "Digital Marketing Essentials",
-    instructor: "Amina Diallo",
-    rating: 4.6,
-    level: "Beginner",
-    duration: 6,
-    type: "Professional Certificate"
-  }
-];
 
 const Learner: React.FC<UserProfile> = ({ profile }) => {
   const [selectedDay, setSelectedDay] = useState("Mon");
@@ -104,9 +66,8 @@ const Learner: React.FC<UserProfile> = ({ profile }) => {
             </h3>
             <div className="bg-white rounded-xl shadow-sm border">
               <div className="lg:flex gap-4">
-              
-                  <LearningIcon />
-            
+                <LearningIcon />
+
                 <div className="flex-1 p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <svg
@@ -269,11 +230,7 @@ const Learner: React.FC<UserProfile> = ({ profile }) => {
 
               <div className="border-t border-gray-200 my-4"></div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {courses.map((course) => (
-                  <CourseCard key={course.id} {...course} />
-                ))}
-              </div>
+              <CourseListing />
             </div>
           </div>
         </div>

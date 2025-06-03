@@ -24,7 +24,7 @@ const DashboardOverview = () => {
   }, []);
 
   return (
-    <div className="min-h-screen mt-20">
+    <div className="min-h-screen">
       {userRole === "learner" ? <Learner profile={user} /> : <Educator profile={user}/>}
     </div>
   );
