@@ -5,10 +5,11 @@ import useRequest from "../hooks/use-req";
 import { LogoIcon } from "../../assets/icons";
 import Sidebar1 from "./sidebar";
 import Navbar from "./navbar";
+import { Profile } from "../types";
 
 const DashboardLayout = () => {
   const { pathname } = useLocation();
-  //   const [user, setUser] = useState<Profile | null>(null);
+    const [user, setUser] = useState<Profile | null>(null);
   const userToken = localStorage.getItem("token");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -29,21 +30,21 @@ const DashboardLayout = () => {
     setSidebarOpen(false);
   };
 
-  //   useEffect(() => {
-  //     const fetchData = async () => {
-  //       const [response] = await getProfile();
-  //       setUser(response?.data);
-  //     };
-  //     fetchData();
+    useEffect(() => {
+      const fetchData = async () => {
+        const [response] = await getProfile();
+        setUser(response?.data);
+      };
+      fetchData();
 
-  //     // This is for mobile screen menu drawer
-  //     const handleScroll = () => {
-  //       setIsScrolling(window.scrollY > 20);
-  //     };
-  //     window.addEventListener("scroll", handleScroll);
+      // This is for mobile screen menu drawer
+      const handleScroll = () => {
+        setIsScrolling(window.scrollY > 20);
+      };
+      window.addEventListener("scroll", handleScroll);
 
-  //     return () => window.removeEventListener("scroll", handleScroll);
-  //   }, []);
+      return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
   const routesWithoutSidebar = ["/notification", "/create-link"];
 
@@ -190,7 +191,8 @@ const DashboardLayout = () => {
         })}
         // style={{ paddingLeft: sidebarOpen ? "0" : "0" }}
       >
-        {!isSettings && <Navbar />}
+        {!isSettings && <Navbar user={user}  />}
+
         <div
           className={classNames("bg-[#FAFAFA] border", {
             "rounded-none border-none": !showSidebar,

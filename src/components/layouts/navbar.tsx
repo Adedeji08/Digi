@@ -1,17 +1,29 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { LogoIcon, SearchIcon } from "../../assets/icons";
+import {
+  LogoIcon,
+  LogoutIcon,
+  ProfileIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "../../assets/icons";
 import { RxCaretRight } from "react-icons/rx";
 import classNames from "classnames";
 import { Menu, X } from "lucide-react";
-
-const Navbar = () => {
+import { signOut } from "../../utils/function";
+import { Profile } from "../types";
+interface UserProfile {
+  user: Profile | null;
+}
+const Navbar  = ({ user }: UserProfile) => {
+  const navigate = useNavigate();
   const [height, setHeight] = useState("80px");
   const isLoggedIn = localStorage.getItem("token");
   const location = useLocation();
   const pathname = location.pathname;
   const logoLink = isLoggedIn ? "/dashboard" : "/";
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
   const mobileNavHandler = () => {
     setIsNavOpen((prev) => !prev);
@@ -31,7 +43,6 @@ const Navbar = () => {
   }, [height]);
 
   const routes = [
-  
     {
       name: "Explore",
       href: "/#explore",
@@ -42,23 +53,22 @@ const Navbar = () => {
     },
   ];
 
-  return (
-    <nav className="fixed top-0 w-full border-b bg-white px-4 md:px-6 lg:px-[5rem] z-50 h-[80px] flex items-center justify-between">
-      <div className="flex items-center gap-2 md:gap-8 w-[60%]">
-        <Link to={logoLink} className="flex items-center">
-          <LogoIcon />
-        </Link>
+  const handleSignOut = () => {
+    signOut();
+    navigate("/");
+  };
 
-        <div className="relative hidden md:flex w-full max-w-md">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <SearchIcon className="text-gray-400" />
-          </div>
-          <input
-            type="text"
-            placeholder="What do you want to learn?"
-            className="w-full rounded-md border px-10 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300"
-          />
+  return (
+    <nav className="fixed top-0 w-full border-b bg-white px-4 md:px-3 lg:px-[2rem] z-50 h-[80px] flex gap-72 items-center ">
+      <div className="relative hidden md:flex w-full max-w-md">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <SearchIcon className="text-gray-400" />
         </div>
+        <input
+          type="text"
+          placeholder="What do you want to learn?"
+          className="w-full rounded-md border px-10 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300"
+        />
       </div>
 
       <div className="hidden md:flex items-center gap-6">
@@ -87,89 +97,127 @@ const Navbar = () => {
             </Link>
           </>
         ) : (
-          <div className="flex items-center gap-6">
-            {/* Use routes array for desktop navigation when logged in */}
-            {routes.map((route) => (
-              <Link
-                key={route.name}
-                to={route.href}
-                className={classNames("text-[#1E2939] text-sm font-medium", {
-                  "text-[#193CB8]": pathname === route.href,
-                })}
-              >
-                {route.name}
-              </Link>
-            ))}
+          <div className="flex items-center gap-4">
+            {/* Streak/Points Icon with Badge */}
             <div className="relative">
-              <span className="flex">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 21.6C10 21.6 8.30005 20.9 6.90005 19.5C5.50005 18.1 4.80005 16.4 4.80005 14.4C4.80005 12.85 5.25422 11.2584 6.16255 9.62505C7.07088 7.99172 8.33338 6.50838 9.95005 5.17505C10.4 4.79172 10.8542 4.68755 11.3125 4.86255C11.7709 5.03755 12 5.39172 12 5.92505V6.57505C12 7.07505 12.175 7.50005 12.525 7.85005C12.875 8.20005 13.3 8.37505 13.8 8.37505C14.05 8.37505 14.2834 8.33338 14.5 8.25005C14.7167 8.16672 14.8917 8.04172 15.025 7.87505C15.1917 7.67505 15.4042 7.55838 15.6625 7.52505C15.9209 7.49172 16.1417 7.55838 16.325 7.72505C17.2084 8.49172 17.9084 9.47505 18.425 10.675C18.9417 11.875 19.2 13.1167 19.2 14.4C19.2 16.4 18.5 18.1 17.1 19.5C15.7 20.9 14 21.6 12 21.6ZM6.60005 14.4C6.60005 15.15 6.75422 15.8625 7.06255 16.5375C7.37088 17.2125 7.83338 17.8417 8.45005 18.425C8.43338 18.325 8.42088 18.2334 8.41255 18.15C8.40422 18.0667 8.40005 17.9917 8.40005 17.925C8.40005 17.5084 8.47922 17.1 8.63755 16.7C8.79588 16.3 9.02505 15.9334 9.32505 15.6L12 12.6L14.675 15.6C14.975 15.9334 15.2042 16.3 15.3625 16.7C15.5209 17.1 15.6 17.5084 15.6 17.925C15.6 18.0084 15.5959 18.0917 15.5875 18.175C15.5792 18.2584 15.5667 18.35 15.55 18.45C16.1334 17.9667 16.5875 17.3709 16.9125 16.6625C17.2375 15.9542 17.4 15.2 17.4 14.4C17.4 13.5167 17.2542 12.6667 16.9625 11.85C16.6709 11.0334 16.25 10.2834 15.7 9.60005C15.4167 9.78338 15.1125 9.92505 14.7875 10.025C14.4625 10.125 14.1334 10.175 13.8 10.175C12.9334 10.175 12.1709 9.90838 11.5125 9.37505C10.8542 8.84172 10.4417 8.15005 10.275 7.30005C9.07505 8.41672 8.16255 9.57505 7.53755 10.775C6.91255 11.975 6.60005 13.1834 6.60005 14.4ZM12 15.3L10.675 16.8C10.525 16.9834 10.4084 17.175 10.325 17.375C10.2417 17.575 10.2 17.7834 10.2 18C10.2 18.5 10.375 18.925 10.725 19.275C11.075 19.625 11.5 19.8 12 19.8C12.5 19.8 12.925 19.625 13.275 19.275C13.625 18.925 13.8 18.5 13.8 18C13.8 17.7834 13.7625 17.575 13.6875 17.375C13.6125 17.175 13.4917 16.9834 13.325 16.8L12 15.3Z"
+                  fill="#FF8904"
+                />
+              </svg>
+
+              <span className="absolute -top-1 -right-5 text-black text-xs font-bold px-1.5 py-0.5 rounded text-center">
+                20
+              </span>
+            </div>
+
+            {/* Notification Bell */}
+            <div className="relative">
+              <button className="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors">
                 <svg
-                  width="24"
-                  height="24"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
-                    fill="#FF9B21"
-                    stroke="#FF9B21"
+                    d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+                    stroke="#6B7280"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"
+                    stroke="#6B7280"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </span>
-              <span className="absolute -top-2 -right-2 bg-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold text-orange-500">
-                20
-              </span>
+                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+              </button>
             </div>
-            <div className="relative">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+
+            {/* User Profile Dropdown */}
+            <div className="relative ">
+              <button
+                className="flex items-center gap-2 hover:bg-gray-50 rounded-lg px-2 py-1 transition-colors"
+                onClick={() => setProfileDropdownOpen((prev) => !prev)}
               >
-                <path
-                  d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
-                  stroke="#1E2939"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"
-                  stroke="#1E2939"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="absolute top-0 right-0 w-2 h-2 bg-red-600 rounded-full"></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-sm font-medium">
-                AA
-              </div>
-              <span className="hidden lg:inline text-sm font-medium">
-                Ako Agenmennon
-              </span>
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6 9L12 15L18 9"
-                  stroke="#1E2939"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+                <div className="w-8 h-8 rounded-full bg-[#4A90E2] text-white flex items-center justify-center text-sm font-semibold">
+                  <span className="text-white text-sm font-medium">
+                  {user?.fullname
+                    ?.split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .toUpperCase()
+                    .slice(0, 2)}
+                </span>
+                </div>
+                <span className="hidden lg:inline text-sm font-medium text-gray-900">
+                  {user?.fullname}
+                </span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`transition-transform ${
+                    profileDropdownOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  <path
+                    d="M6 9L12 15L18 9"
+                    stroke="#6B7280"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              {profileDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+                  <ul className="py-1 text-sm text-gray-700">
+                    <li>
+                      <button
+                        className="w-full flex gap-2 text-left px-4 py-2 hover:bg-gray-100"
+                        // onClick={() => navigate("/profile")}
+                      >
+                        <ProfileIcon />
+                        Profile
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        className="w-full flex gap-2 text-left px-4 py-2 hover:bg-gray-100"
+                        // onClick={() => navigate("/settings")}
+                      >
+                        <SettingsIcon />
+                        Settings
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        className="w-full text-left flex gap-2 px-4 py-2 text-red-600 hover:bg-gray-100"
+                        onClick={handleSignOut}
+                      >
+                        <LogoutIcon />
+                        Logout
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -233,27 +281,12 @@ const Navbar = () => {
             <>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-sm font-medium">
+                  <div className="w-8 h-8 rounded-full bg-[#4A90E2] text-white flex items-center justify-center text-sm font-medium">
                     AA
                   </div>
                   <span className="text-base font-medium">Ako Agenmennon</span>
                 </div>
-                {/* <RxCaretRight size={24} /> */}
               </div>
-              {routes.map((route) => (
-                <Link
-                  key={route.name}
-                  to={route.href}
-                  className={classNames(
-                    "text-[#1E2939] text-base font-medium py-2",
-                    {
-                      "text-[#193CB8]": pathname === route.href,
-                    }
-                  )}
-                >
-                  {route.name}
-                </Link>
-              ))}
             </>
           )}
         </div>
