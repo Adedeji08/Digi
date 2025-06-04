@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import RoutesWrapper from "./routes/route-wrapper";
 import Navbar from "./components/layouts/navbar";
 import Toast from "./components/toast";
+import { SearchProvider } from "./components/search";
 
 
 const App: React.FC = () => {
@@ -43,9 +44,11 @@ const App: React.FC = () => {
   return (
    
       <>
+       <SearchProvider>
         {navRootes.includes(location.pathname) && <Navbar />}
         {showOffset && <div className="w-full"></div>}
         <RoutesWrapper />
+        </SearchProvider>
         <Toast />
       </>
   );
