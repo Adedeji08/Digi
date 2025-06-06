@@ -1,6 +1,10 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
+  BestSeller1,
+  BestSeller2,
+  BestSeller3,
+  BestSeller4,
   LogoIcon,
   LogoutIcon,
   ProfileIcon,
@@ -12,9 +16,13 @@ import classNames from "classnames";
 import { Menu, X } from "lucide-react";
 import { signOut } from "../../utils/function";
 import { Profile } from "../types";
+import { useSearch } from "../search";
+import { useDebounce } from "use-debounce";
+
 interface UserProfile {
   user?: Profile | null;
 }
+
 const Navbar = ({ user }: UserProfile) => {
   const navigate = useNavigate();
   const [height, setHeight] = useState("80px");
@@ -24,7 +32,15 @@ const Navbar = ({ user }: UserProfile) => {
   const logoLink = isLoggedIn ? "/dashboard" : "/";
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-
+  // Use search context
+  const {
+    searchQuery,
+    setSearchQuery,
+    highlightSearch,
+    triggerSearchHighlight,
+  } = useSearch();
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [debouncedSearchQuery] = useDebounce(searchQuery, 300);
   const mobileNavHandler = () => {
     setIsNavOpen((prev) => !prev);
     setHeight((prev) => (prev === "80px" ? "100vh" : "80px"));
@@ -46,6 +62,17 @@ const Navbar = ({ user }: UserProfile) => {
     {
       name: "Explore",
       href: "/#explore",
+      onClick: (e: any) => {
+        e.preventDefault();
+        triggerSearchHighlight();
+        // Scroll to featured courses section
+        // const featuredSection = document.querySelector(
+        //   "[data-featured-courses]"
+        // );
+        // if (featuredSection) {
+        //   featuredSection.scrollIntoView({ behavior: "smooth" });
+        // }
+      },
     },
     {
       name: "Pricing",
@@ -58,32 +85,158 @@ const Navbar = ({ user }: UserProfile) => {
     navigate("/");
   };
 
+  const handleSearchChange = (e: any) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const filteredCourses = useMemo(() => {
+    if (!debouncedSearchQuery.trim()) {
+      return [];
+    }
+
+    const query = debouncedSearchQuery.toLowerCase();
+    return [
+      {
+        id: 1,
+        title: "Introduction to Web Development",
+        instructor: "Maria Gabriel",
+        image: <BestSeller1 />,
+        category: "Technology",
+        level: "Beginner",
+        duration: "8 weeks",
+        badgeText: "Bestseller",
+        rating: 4.7,
+      },
+      {
+        id: 2,
+        title: "Data Science Fundamentals",
+        instructor: "David Njuguna",
+        image: <BestSeller2 />,
+        category: "Data Science",
+        level: "Intermediate",
+        duration: "10 weeks",
+        badgeText: "Bestseller",
+        rating: 4.5,
+      },
+      {
+        id: 3,
+        title: "Mobile App Development with Flutter",
+        instructor: "Amara Diallo",
+        image: <BestSeller3 />,
+        category: "Technology",
+        level: "Intermediate",
+        duration: "12 weeks",
+        badgeText: "Bestseller",
+        rating: 4.6,
+      },
+      {
+        id: 4,
+        title: "Digital Marketing Essentials",
+        instructor: "Brian Kiprop",
+        image: <BestSeller4 />,
+        category: "Marketing",
+        level: "Beginner",
+        duration: "6 weeks",
+        badgeText: "Bestseller",
+        badgeColor: "bg-[#D1FAE5] text-[#059669]",
+        rating: 4.8,
+      },
+       {
+        id: 5,
+        title: "Cyber Security",
+        instructor: "Brian Kiprop",
+        image: <BestSeller4 />,
+        category: "Marketing",
+        level: "Professional",
+        duration: "9 weeks",
+        badgeText: "Bestseller",
+        badgeColor: "bg-[#D1FAE5] text-[#059669]",
+        rating: 4.8,
+      },
+    ].filter(
+      (course) =>
+        course.title.toLowerCase().includes(query) ||
+        course.level.toLowerCase().includes(query)
+    );
+  }, [debouncedSearchQuery]);
+
   return (
-    <nav className="top-0  border-b px-4 md:px-20 bg-white z-50 py-6 flex justify-between  items-center">
+    <nav className="top-0 border-b px-4 md:px-20 bg-white z-50 py-6 flex justify-between items-center">
       <div className="relative hidden md:flex gap-3 w-full max-w-md">
         {!isLoggedIn && <LogoIcon />}
 
-        <div className="rounded-md border w-full px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300 flex">
+        <div
+          className={classNames(
+            "rounded-md border w-full px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring focus:ring-blue-300 flex transition-all duration-300",
+            {
+              "ring-2 ring-blue-400 border-blue-400 shadow-lg": highlightSearch,
+            }
+          )}
+        >
           <span className="mt-1">
             <SearchIcon />
           </span>
 
           <input
+            data-search-input
             type="text"
             placeholder="What do you want to learn?"
-            className="w-full pl-2"
+            className="w-full pl-2 outline-none"
+            value={searchQuery}
+            onChange={handleSearchChange}
+            onFocus={() => setIsSearchFocused(true)}
+            onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && searchQuery.trim()) {
+                navigate("/#explore");
+                triggerSearchHighlight();
+              }
+            }}
           />
         </div>
       </div>
 
+      {isSearchFocused && debouncedSearchQuery && (
+        <div className="absolute z-50 mt-56 w-[40%] bg-white border border-gray-200 rounded-lg shadow-lg max-h-96 overflow-y-auto">
+          {filteredCourses.length > 0 ? (
+            <ul className="py-1">
+              {filteredCourses.map((course) => (
+                <li key={course.id}>
+                  <button
+                    className="w-full text-left px-4 py-3 hover:bg-gray-50 flex justify-between items-center"
+                    onClick={() => {
+                      setSearchQuery(course.title);
+                      navigate("/#explore");
+                      triggerSearchHighlight();
+                    }}
+                  >
+                    <div>
+                      <div className="font-medium">{course.title}</div>
+                      <div className="text-xs text-gray-500 mt-1">
+                        {course.level} level
+                      </div>
+                    </div>
+                    {/* <RxCaretRight className="text-gray-400" /> */}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="px-4 py-3 text-sm text-gray-500">
+              No courses found for "{debouncedSearchQuery}"
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="hidden md:flex items-center gap-6">
         {!isLoggedIn ? (
           <>
-            {/* Use routes array for desktop navigation */}
             {routes.map((route) => (
               <Link
                 key={route.name}
                 to={route.href}
+                onClick={route.onClick}
                 className={classNames("text-[#1E2939] text-sm font-medium", {
                   "text-[#193CB8]": pathname === route.href,
                 })}
@@ -243,9 +396,18 @@ const Navbar = ({ user }: UserProfile) => {
             <SearchIcon className="text-gray-400" />
           </div>
           <input
+            data-search-input
             type="text"
             placeholder="What do you want to learn?"
-            className="w-full rounded-md border px-10 py-2 text-sm text-gray-700 focus:outline-none"
+            className={classNames(
+              "w-full rounded-md border px-10 py-2 text-sm text-gray-700 focus:outline-none transition-all duration-300",
+              {
+                "ring-2 ring-blue-400 border-blue-400 shadow-lg":
+                  highlightSearch,
+              }
+            )}
+            value={searchQuery}
+            onChange={handleSearchChange}
           />
         </div>
 
@@ -256,6 +418,7 @@ const Navbar = ({ user }: UserProfile) => {
                 <Link
                   key={route.name}
                   to={route.href}
+                  onClick={route.onClick}
                   className={classNames(
                     "text-[#1E2939] text-base font-medium py-2",
                     {
