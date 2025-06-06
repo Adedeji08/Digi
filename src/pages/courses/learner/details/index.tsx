@@ -164,7 +164,7 @@ const ExploreCourses: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-6">
-        <Link to="/explore" className="flex gap-4">
+        <Link to="/courses" className="flex gap-4">
           <svg
             width="24"
             height="24"
