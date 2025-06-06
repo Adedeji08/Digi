@@ -1,6 +1,9 @@
 import DashboardOverview from "../pages/dashboard";
 import AuthGuard from "../utils/route-guard/auth-guard";
 import Mainlayout from "../components/layouts/index";
+import CoursesPage from "../pages/courses/learner";
+import CourseOverview from "../pages/courses";
+import ExploreCourses from "../pages/courses/learner/details";
 
 interface RouteConfig {
   path: string;
@@ -51,7 +54,17 @@ const MainRoutes = [
         <Mainlayout />
       </AuthGuard>
     ),
-    children: [{ path: "/dashboard", element: <DashboardOverview /> }],
+    children: [
+      { path: "/dashboard", element: <DashboardOverview /> },
+      {
+        path: "/courses",
+        element: <CourseOverview />,
+      },
+       {
+        path: "/explore",
+        element: <ExploreCourses />,
+      },
+    ],
   },
 ];
 

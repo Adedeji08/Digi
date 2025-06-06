@@ -54,3 +54,17 @@ export { ReactComponent as TopIcon } from "./images/educator/top.svg";
 export { ReactComponent as TotalIcon } from "./images/educator/total.svg";
 export { ReactComponent as TViews } from "./images/educator/t-views.svg";
 export { ReactComponent as ViewIcon } from "./images/educator/view.svg";
+export { ReactComponent as Funda } from "./images/Learner/fundamental.svg";
+export { ReactComponent as Respon } from "./images/Learner/responsive.svg";
+export { ReactComponent as Javascript } from "./images/Learner/javascript.svg";
+export { ReactComponent as Surf } from "./images/Learner/surf.svg";
+export { ReactComponent as Digital } from "./images/Learner/digital.svg";
+export { ReactComponent as Academy } from "./images/Learner/academy.svg";
+export { ReactComponent as Machine } from "./images/Learner/machine.svg";
+export { ReactComponent as Blockchain } from "./images/Learner/chain.svg";
+export { ReactComponent as Preview } from "./images/Learner/preview.svg";
+export { ReactComponent as Johnson } from "./images/Learner/johnson.svg";
+export { ReactComponent as Mark1 } from "./images/Learner/mark.svg";
+export { ReactComponent as Sarah } from "./images/Learner/sarah.svg";
+// export { ReactComponent as Blockchain } from "./images/Learner/chain.svg";
+

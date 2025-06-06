@@ -45,7 +45,7 @@ const SignIn: React.FC = () => {
       }
       localStorage.setItem("token", response?.token);
        localStorage.setItem("role", response?.userResponse?.role);
-      showToast(response.message, true, {
+      showToast(response.message || "Login successfully", true, {
         position: "top-right",
       });
       navigate("/dashboard");
