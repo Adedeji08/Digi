@@ -9,7 +9,7 @@ interface ToastProps {}
 const Toast: React.FC<ToastProps> = () => {
   const defaultOptions: ToastOptions = {
     position: "top-right", // Keeping your original position
-    autoClose: 2000, // Keeping your original timeout
+    autoClose: 5000, // Keeping your original timeout
     hideProgressBar: true, // Remove progress bar to match screenshot
     closeOnClick: true,
     pauseOnHover: true,
