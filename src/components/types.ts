@@ -59,3 +59,39 @@ export interface Review {
   comment: string;
   timeAgo: string;
 }
+
+export interface LearningOutcome {
+  id: string;
+  text: string;
+}
+
+export interface PrerequisiteOutcome {
+  id: string;
+  text: string;
+}
+
+export interface CourseSection {
+  id: string;
+  title: string;
+  items: string[];
+}
+
+export interface CourseData {
+  title: string;
+  description: string;
+  category: string;
+  difficulty: string;
+  tags: string;
+  learningOutcomes: LearningOutcome[];
+  sections: CourseSection[];
+}
+
+export interface CourseDataPre {
+  title: string;
+  description: string;
+  category: string;
+  difficulty: string;
+  tags: string;
+  learningOutcomes: PrerequisiteOutcome[];
+  sections: CourseSection[];
+}

@@ -4,6 +4,7 @@ import Mainlayout from "../components/layouts/index";
 import CoursesPage from "../pages/courses/learner";
 import CourseOverview from "../pages/courses";
 import ExploreCourses from "../pages/courses/learner/details";
+import CreateCourses from "../pages/courses/educator/create-courses";
 
 interface RouteConfig {
   path: string;
@@ -63,6 +64,10 @@ const MainRoutes = [
        {
         path: "/explore",
         element: <ExploreCourses />,
+      },
+       {
+        path: "/create-courses",
+        element: <CreateCourses />,
       },
     ],
   },

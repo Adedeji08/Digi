@@ -18,6 +18,7 @@ import { signOut } from "../../utils/function";
 import { Profile } from "../types";
 import { useSearch } from "../search";
 import { useDebounce } from "use-debounce";
+import { showToast } from "../toast";
 
 interface UserProfile {
   user?: Profile | null;
@@ -41,6 +42,7 @@ const Navbar = ({ user }: UserProfile) => {
   } = useSearch();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [debouncedSearchQuery] = useDebounce(searchQuery, 300);
+
   const mobileNavHandler = () => {
     setIsNavOpen((prev) => !prev);
     setHeight((prev) => (prev === "80px" ? "100vh" : "80px"));
@@ -65,13 +67,6 @@ const Navbar = ({ user }: UserProfile) => {
       onClick: (e: any) => {
         e.preventDefault();
         triggerSearchHighlight();
-        // Scroll to featured courses section
-        // const featuredSection = document.querySelector(
-        //   "[data-featured-courses]"
-        // );
-        // if (featuredSection) {
-        //   featuredSection.scrollIntoView({ behavior: "smooth" });
-        // }
       },
     },
     {
@@ -87,6 +82,27 @@ const Navbar = ({ user }: UserProfile) => {
 
   const handleSearchChange = (e: any) => {
     setSearchQuery(e.target.value);
+  };
+
+  // Handler for when user clicks on a course suggestion
+  const handleCourseClick = (course: any) => {
+    if (!isLoggedIn) {
+      // Show toast message
+      showToast("Please login to preview courses", true, {
+        position: "top-right",
+      });
+
+      // Redirect to signin page
+      navigate("/signin");
+    } else {
+      // If logged in, proceed with normal course preview
+      setSearchQuery(course.title);
+      navigate("/#explore");
+      triggerSearchHighlight();
+    }
+
+    // Close search dropdown
+    setIsSearchFocused(false);
   };
 
   const filteredCourses = useMemo(() => {
@@ -141,7 +157,7 @@ const Navbar = ({ user }: UserProfile) => {
         badgeColor: "bg-[#D1FAE5] text-[#059669]",
         rating: 4.8,
       },
-       {
+      {
         id: 5,
         title: "Cyber Security",
         instructor: "Brian Kiprop",
@@ -188,8 +204,15 @@ const Navbar = ({ user }: UserProfile) => {
             onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && searchQuery.trim()) {
-                navigate("/#explore");
-                triggerSearchHighlight();
+                if (!isLoggedIn) {
+                  showToast("Please login to preview courses", true, {
+                    position: "top-right",
+                  });
+                  navigate("/signin");
+                } else {
+                  navigate("/#explore");
+                  triggerSearchHighlight();
+                }
               }
             }}
           />
@@ -204,11 +227,7 @@ const Navbar = ({ user }: UserProfile) => {
                 <li key={course.id}>
                   <button
                     className="w-full text-left px-4 py-3 hover:bg-gray-50 flex justify-between items-center"
-                    onClick={() => {
-                      setSearchQuery(course.title);
-                      navigate("/#explore");
-                      triggerSearchHighlight();
-                    }}
+                    onClick={() => handleCourseClick(course)}
                   >
                     <div>
                       <div className="font-medium">{course.title}</div>
@@ -216,7 +235,6 @@ const Navbar = ({ user }: UserProfile) => {
                         {course.level} level
                       </div>
                     </div>
-                    {/* <RxCaretRight className="text-gray-400" /> */}
                   </button>
                 </li>
               ))}
