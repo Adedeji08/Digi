@@ -87,17 +87,13 @@ const Navbar = ({ user }: UserProfile) => {
   // Handler for when user clicks on a course suggestion
   const handleCourseClick = (course: any) => {
     if (!isLoggedIn) {
-      // Show toast message
       showToast("Please login to preview courses", true, {
         position: "top-right",
       });
-
-      // Redirect to signin page
       navigate("/signin");
     } else {
-      // If logged in, proceed with normal course preview
       setSearchQuery(course.title);
-      navigate("/#explore");
+      navigate("/courses");
       triggerSearchHighlight();
     }
 
@@ -169,6 +165,42 @@ const Navbar = ({ user }: UserProfile) => {
         badgeColor: "bg-[#D1FAE5] text-[#059669]",
         rating: 4.8,
       },
+       {
+        id: 6,
+        title: "UX Design Fundamentals",
+        instructor: "Brian Kiprop",
+        image: <BestSeller4 />,
+        category: "Technology",
+        level: "Professional",
+        duration: "3 weeks",
+        badgeText: "Bestseller",
+        badgeColor: "bg-[#D1FAE5] text-[#059669]",
+        rating: 4.8,
+      },
+        {
+        id: 7,
+        title: "Responsive Web Design",
+        instructor: "Ryan Kiprop",
+        image: <BestSeller4 />,
+        category: "Technology",
+        level: "Professional",
+        duration: "14 weeks",
+        badgeText: "Bestseller",
+        badgeColor: "bg-[#D1FAE5] text-[#059669]",
+        rating: 4.8,
+      },
+        {
+        id: 8,
+        title: "The Psychology of UX: Designing for Human Behaviour",
+        instructor: "Ryan Kiprop",
+        image: <BestSeller4 />,
+        category: "Technology",
+        level: "Professional",
+        duration: "14 weeks",
+        badgeText: "Bestseller",
+        badgeColor: "bg-[#D1FAE5] text-[#059669]",
+        rating: 4.8,
+      },
     ].filter(
       (course) =>
         course.title.toLowerCase().includes(query) ||
@@ -210,7 +242,7 @@ const Navbar = ({ user }: UserProfile) => {
                   });
                   navigate("/signin");
                 } else {
-                  navigate("/#explore");
+                  navigate("/courses");
                   triggerSearchHighlight();
                 }
               }

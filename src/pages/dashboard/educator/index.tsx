@@ -12,6 +12,7 @@ import {
   ViewIcon,
 } from "../../../assets/icons";
 import CourseListing from "../../../components/dashboard/learners/course-card";
+import { Link } from "react-router-dom";
 interface UserProfile {
   profile: Profile | null;
 }
@@ -55,9 +56,9 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
           <h2 className="text-xl font-bold mb-4">
             Share your expertise with students around the world.
           </h2>
-          <button className="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors">
+          <Link to='/create-courses' className="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors">
             Create new course
-          </button>
+          </Link>
         </div>
       </div>
 

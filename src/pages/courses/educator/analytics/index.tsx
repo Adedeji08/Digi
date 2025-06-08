@@ -64,7 +64,7 @@ const CourseAnalytics = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between">
+      <div className="lg:flex justify-between">
         <div className="mb-8">
           <h1 className="text-2xl flex gap-4 font-bold text-gray-900 mb-2">
             <Link to={"/courses"}>
@@ -98,7 +98,7 @@ const CourseAnalytics = () => {
         </div>
 
         {/* Time Filter */}
-        <section className="lg:flex gap-2">
+        <section className="flex gap-2">
           <div className="flex gap-1 mb-8 h-[40px] w-full md:w-fit py-[2px] rounded-lg bg-[#E0E7FF] overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (
               <button

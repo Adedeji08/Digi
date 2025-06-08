@@ -8,7 +8,7 @@ import {
   Machine,
   Respon,
 } from "../../../assets/icons";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // Types
 interface Course {
@@ -177,9 +177,9 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
 
         {/* Edit Button */}
         <div className="flex gap-2 justify-between mt-3">
-          <button className="w-full border h-[40px] text-[#1447E6] border-[#8EC5FF] py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center font-medium text-sm">
+          <Link to={'/create-courses'} className="w-full border h-[40px] text-[#1447E6] border-[#8EC5FF] py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center font-medium text-sm">
             Edit course
-          </button>
+          </Link>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="hover:bg-gray-100 rounded-full transition-colors"
