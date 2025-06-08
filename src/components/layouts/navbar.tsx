@@ -234,19 +234,19 @@ const Navbar = ({ user }: UserProfile) => {
             onChange={handleSearchChange}
             onFocus={() => setIsSearchFocused(true)}
             onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && searchQuery.trim()) {
-                if (!isLoggedIn) {
-                  showToast("Please login to preview courses", true, {
-                    position: "top-right",
-                  });
-                  navigate("/signin");
-                } else {
-                  navigate("/courses");
-                  triggerSearchHighlight();
-                }
-              }
-            }}
+            // onKeyDown={(e) => {
+            //   if (e.key === "Enter" && searchQuery.trim()) {
+            //     if (!isLoggedIn) {
+            //       showToast("Please login to preview courses", true, {
+            //         position: "top-right",
+            //       });
+            //       navigate("/signin");
+            //     } else {
+            //       navigate("/courses");
+            //       triggerSearchHighlight();
+            //     }
+            //   }
+            // }}
           />
         </div>
       </div>
