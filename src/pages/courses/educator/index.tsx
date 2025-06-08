@@ -80,7 +80,10 @@ const coursesData: Course[] = [
 // Course Card Component
 const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const navigate = useNavigate();
+  function courseAnalytics() {
+    navigate("/course-analytics");
+  }
   return (
     <div className="rounded-lg shadow-sm border border-gray-200  overflow-hidden hover:shadow-md transition-shadow duration-200">
       {/* Course Image */}
@@ -95,7 +98,10 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
           <div className="relative ml-2">
             {isMenuOpen && (
               <div className=" bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-10 w-40">
-                <button className="w-full flex gap-2 px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                <button
+                  onClick={courseAnalytics}
+                  className="w-full flex gap-2 px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+                >
                   <svg
                     width="20"
                     height="20"

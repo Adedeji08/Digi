@@ -66,5 +66,5 @@ export { ReactComponent as Preview } from "./images/Learner/preview.svg";
 export { ReactComponent as Johnson } from "./images/Learner/johnson.svg";
 export { ReactComponent as Mark1 } from "./images/Learner/mark.svg";
 export { ReactComponent as Sarah } from "./images/Learner/sarah.svg";
-// export { ReactComponent as Blockchain } from "./images/Learner/chain.svg";
+export { ReactComponent as ArrowUp } from "./images/educator/arrow-up.svg";
 

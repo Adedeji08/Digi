@@ -210,13 +210,13 @@ const Learner: React.FC<UserProfile> = ({ profile }) => {
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <button
                   className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
-                  onClick={() => console.log("Filter by Degrees")}
+                  onClick={() => ("Filter by Degrees")}
                 >
                   Degrees
                 </button>
                 <button
                   className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition"
-                  onClick={() => console.log("Filter by Certifications")}
+                  onClick={() =>("Filter by Certifications")}
                 >
                   Certifications
                 </button>

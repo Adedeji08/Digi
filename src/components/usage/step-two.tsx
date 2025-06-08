@@ -120,9 +120,6 @@ const StepTwo = ({ userRole, userData, onUpdateData, onNext, onBack }: any) => {
     }
     onNext();
   };
-
-  console.log(userData, "userData");
-
   return (
     <div>
       <h1 className="text-[24px] text-[#1F2937] font-bold">

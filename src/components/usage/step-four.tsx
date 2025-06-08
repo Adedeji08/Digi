@@ -41,8 +41,7 @@ const StepFour = ({ onBack, userRole, userData, onUpdateData, onFinish, loading 
       onFinish();
     }
   };
-    console.log(userData, 'userData')
-
+   
   const canProceed = userRole === "learner" ? educationLevel !== "" : audienceSize !== "";
   return (
     <div className="md:w-[75%] mx-auto">
