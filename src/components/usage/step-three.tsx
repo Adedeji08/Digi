@@ -233,8 +233,6 @@ const StepThree = ({
     const isContinueDisabled =
     userRole === "learner" ? selectedInterests.length === 0 : !videoProficiency;
 
-  console.log(userData, "userData");
-
   return (
     <div className="mx-auto">
       <h1 className="text-2xl font-bold text-left mb-1">

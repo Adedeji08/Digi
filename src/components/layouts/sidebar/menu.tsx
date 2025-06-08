@@ -98,7 +98,7 @@ const Menu: React.FC = () => {
       ],
     },
     {
-      to: "/career-path",
+      to: "/#career-path",
       icon: <BarChart3 size={20} />,
       label: "Career path",
     },
@@ -116,12 +116,12 @@ const Menu: React.FC = () => {
       label: "My courses",
     },
     {
-      to: "/live",
+      to: "/#live",
       icon: <Users size={20} />,
       label: "Live classes",
     },
     {
-      to: "/analytics",
+      to: "/#analytics",
       icon: <BarChart3 size={20} />,
       label: "Analytics",
     },

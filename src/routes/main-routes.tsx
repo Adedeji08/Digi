@@ -5,6 +5,7 @@ import CoursesPage from "../pages/courses/learner";
 import CourseOverview from "../pages/courses";
 import ExploreCourses from "../pages/courses/learner/details";
 import CreateCourses from "../pages/courses/educator/create-courses";
+import CourseAnalytics from "../pages/courses/educator/analytics";
 
 interface RouteConfig {
   path: string;
@@ -68,6 +69,10 @@ const MainRoutes = [
        {
         path: "/create-courses",
         element: <CreateCourses />,
+      },
+        {
+        path: "/course-analytics",
+        element: <CourseAnalytics />,
       },
     ],
   },

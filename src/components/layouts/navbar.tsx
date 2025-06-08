@@ -177,7 +177,7 @@ const Navbar = ({ user }: UserProfile) => {
   }, [debouncedSearchQuery]);
 
   return (
-    <nav className="top-0 border-b px-4 md:px-20 bg-white z-50 py-6 flex justify-between items-center">
+    <nav className="top-0 border-b px-4 h-[76px] md:px-20 bg-white z-50 py-6 flex justify-between items-center">
       <div className="relative hidden md:flex gap-3 w-full max-w-md">
         {!isLoggedIn && <LogoIcon />}
 

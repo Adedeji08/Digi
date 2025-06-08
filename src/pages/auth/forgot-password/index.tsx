@@ -31,10 +31,7 @@ const ForgotPassword: React.FC = () => {
     }
   });
 
-  //const handleGoogleSignUp = () => {
-  // Handle Google sign up logic
-  // console.log("Sign up with Google");
-  //};
+
 
   return (
     <>

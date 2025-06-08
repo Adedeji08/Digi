@@ -95,3 +95,12 @@ export interface CourseDataPre {
   learningOutcomes: PrerequisiteOutcome[];
   sections: CourseSection[];
 }
+
+export interface AnalyticsData {
+  _id?: string;
+  lesson: string;
+  views?: string;
+  avg?: number;
+  completion?: string;
+  rating?: string;
+}
