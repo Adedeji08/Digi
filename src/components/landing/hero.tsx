@@ -20,11 +20,17 @@ const Hero: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <Button variant="primary" className="w-full md:w-fit" size="lg">
+            <Button
+              variant="primary"
+              href="/signin"
+              className="w-full md:w-fit"
+              size="lg"
+            >
               Start learning for free
             </Button>
             <Button
               variant="outline"
+              href="/signin"
               className="w-full md:w-fit text-[#193CB8]"
               size="lg"
             >

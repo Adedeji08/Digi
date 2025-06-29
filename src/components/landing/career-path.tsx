@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import CareerPathCard from "./cards/career-path-card";
 import Button from "./button";
+import { showToast } from "../toast";
+import { useNavigate } from "react-router-dom";
 
 const CareerPaths: React.FC = () => {
   const [activeTab, setActiveTab] = useState("all");
-
+  const navigate = useNavigate();
   const tabs = [
     { id: "all", label: "All" },
     { id: "web", label: "Web Development" },
@@ -53,6 +55,13 @@ const CareerPaths: React.FC = () => {
       ? careerPaths
       : careerPaths.filter((path) => path.category === activeTab);
 
+  function handleRedirect() {
+    showToast("Please login to preview courses", true, {
+      position: "top-right",
+    });
+    navigate("/signin");
+  }
+
   return (
     <div className="py-16 bg-white md:px-6 lg:px-[5rem]">
       <div className=" mx-auto px-4">
@@ -84,7 +93,7 @@ const CareerPaths: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer" onClick={handleRedirect}>
           {filteredPaths.map((path) => (
             <CareerPathCard
               key={path.id}
@@ -101,6 +110,7 @@ const CareerPaths: React.FC = () => {
             variant="outline"
             className="w-full md:w-fit text-[#193CB8]"
             size="lg"
+            href="/signin"
           >
             Explore all Career paths
           </Button>

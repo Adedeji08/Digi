@@ -10,7 +10,7 @@ const Header = () => {
     location.pathname === "/signin" || location.pathname === "/signup";
 
   const handleClick = () => {
-    navigate(isAuthPage ? "/" : "/dashboard");
+    navigate("/");
   };
 
   return (

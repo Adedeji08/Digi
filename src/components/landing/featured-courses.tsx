@@ -8,11 +8,13 @@ import {
 } from "../../assets/icons";
 import Button from "./button";
 import { useSearch } from "../search";
+import { useNavigate } from "react-router-dom";
+import { showToast } from "../toast";
 
 const FeaturedCourses: React.FC = () => {
   const [activeTab, setActiveTab] = useState("all");
   const { searchQuery, clearSearch } = useSearch(); // Add clearSearch from context
-
+  const navigate = useNavigate();
   const courses = [
     {
       id: 1,
@@ -74,16 +76,27 @@ const FeaturedCourses: React.FC = () => {
     }
 
     const query = searchQuery.toLowerCase();
-    return courses.filter(course => 
-      course.title.toLowerCase().includes(query) ||
-      course.instructor.toLowerCase().includes(query) ||
-      course.category.toLowerCase().includes(query) ||
-      course.level.toLowerCase().includes(query)
+    return courses.filter(
+      (course) =>
+        course.title.toLowerCase().includes(query) ||
+        course.instructor.toLowerCase().includes(query) ||
+        course.category.toLowerCase().includes(query) ||
+        course.level.toLowerCase().includes(query)
     );
   }, [searchQuery, courses]);
 
+  function handleRedirect() {
+    showToast('Please login to preview courses', true, {
+      position: "top-right",
+    });
+    navigate("/signin");
+  }
+
   return (
-    <div data-featured-courses className="py-16 bg-[#F8FAFC] md:px-6 lg:px-[5rem]">
+    <div
+      data-featured-courses
+      className="py-16 bg-[#F8FAFC] md:px-6 lg:px-[5rem]"
+    >
       <div className="mx-auto px-4">
         <main className="md:flex justify-between">
           <div className="text-left">
@@ -92,10 +105,13 @@ const FeaturedCourses: React.FC = () => {
               ured Courses
             </h2>
             <p className="text-base font-normal">
-              Explore our most popular programs and get ready to elevate your skills
+              Explore our most popular programs and get ready to elevate your
+              skills
               {searchQuery && (
                 <span className="block text-sm text-gray-600 mt-1">
-                  {filteredCourses.length} course{filteredCourses.length !== 1 ? 's' : ''} found for "{searchQuery}"
+                  {filteredCourses.length} course
+                  {filteredCourses.length !== 1 ? "s" : ""} found for "
+                  {searchQuery}"
                 </span>
               )}
             </p>
@@ -121,7 +137,7 @@ const FeaturedCourses: React.FC = () => {
         </main>
 
         {filteredCourses.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 cursor-pointer" onClick={handleRedirect}>
             {filteredCourses.map((course) => (
               <CourseCard
                 key={course.id}
@@ -143,7 +159,7 @@ const FeaturedCourses: React.FC = () => {
             <p className="text-gray-400">
               Try adjusting your search terms or browse all courses
             </p>
-            <button 
+            <button
               onClick={clearSearch} // Use the clearSearch function from context
               className="mt-4 text-blue-600 hover:text-blue-800 underline"
             >
@@ -157,6 +173,7 @@ const FeaturedCourses: React.FC = () => {
             variant="outline"
             className="w-full md:w-fit text-[#193CB8]"
             size="lg"
+            href="/signin"
           >
             Explore courses
           </Button>

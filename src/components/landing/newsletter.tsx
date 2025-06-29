@@ -1,12 +1,20 @@
 import React, { useState } from "react";
+import { showToast } from "../toast";
+import { Link, useNavigate } from "react-router-dom";
 
 const Newsletter = () => {
   const [email, setEmail] = useState("");
-
+const navigate = useNavigate();
   const handleEmailChange = (e: any) => {
     setEmail(e.target.value);
   };
 
+    function handleRedirect() {
+      showToast('Please login to preview courses', true, {
+        position: "top-right",
+      });
+      navigate("/signin");
+    }
 
   return (
     <div className="py-16 bg-[#F8FAFC] px-4  md:px-6 lg:px-[5rem] bg-newsletter-gradient">
@@ -22,12 +30,12 @@ const Newsletter = () => {
               their futures through Digicademic education.
             </p>
             <div className="flex flex-wrap gap-4 mb-8 lg:mb-0">
-              <button className="bg-white text-green-600 hover:bg-green-50 font-medium py-2 px-6 rounded-md transition-colors">
+              <button className="bg-white text-green-600 hover:bg-green-50 font-medium py-2 px-6 rounded-md transition-colors" onClick={handleRedirect}>
                 Join for free
               </button>
-              <button className="bg-transparent border-2 border-white text-white hover:bg-white/10 font-medium py-2 px-6 rounded-md transition-colors">
+              <Link to={'/pricing'} className="bg-transparent border-2 border-white text-white hover:bg-white/10 font-medium py-2 px-6 rounded-md transition-colors">
                 View pricing
-              </button>
+              </Link>
             </div>
           </div>
 

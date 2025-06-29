@@ -291,9 +291,10 @@ const TopCategories: React.FC = () => {
             variant="outline"
             className="w-full md:w-fit text-[#193CB8]"
             size="lg"
+            href="/signin"
           >
             View all categories
-          </Button>
+          </Button> 
         </div>
       </div>
     </div>
