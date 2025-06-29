@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "./button";
 import { Mark, Teachers } from "../../assets/icons";
+import { Link } from "react-router-dom";
 
 const EducatorSection: React.FC = () => {
   const benefits = [
@@ -51,12 +52,12 @@ const EducatorSection: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <Button className=" hover:bg-green-600 text-white">
+              <Button className=" hover:bg-green-600 text-white" href="/signup">
                 Join as an Educator
               </Button>
-              <button className="bg-[#FFFFFF] rounded-[6px] px-4 border text-[#193CB8]">
+              <Link to={'/signin'} className="bg-[#FFFFFF] rounded-[6px] pt-2 px-4 border text-[#193CB8]">
                 Learn more
-              </button>
+              </Link>
             </div>
           </div>
         </div>

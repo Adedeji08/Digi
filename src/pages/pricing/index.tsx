@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { showToast } from "../../components/toast";
+import { useNavigate } from "react-router-dom";
 
 interface PricingPlan {
   type: string;
@@ -14,6 +16,7 @@ const Pricing: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly"
   );
+  const navigate = useNavigate();
 
   const plans: PricingPlan[] = [
     {
@@ -61,9 +64,16 @@ const Pricing: React.FC = () => {
     },
   ];
 
-  const handleToggleBillingCycle = () => {
+  function handleToggleBillingCycle() {
     setBillingCycle(billingCycle === "monthly" ? "yearly" : "monthly");
-  };
+  }
+
+  function handleRedirect() {
+    showToast("Please sign up", true, {
+      position: "top-right",
+    });
+    navigate("/signup");
+  }
 
   return (
     <div className="mx-auto px-4 py-16 md:px-6 lg:px-[8rem]">
@@ -118,7 +128,9 @@ const Pricing: React.FC = () => {
                 {plan.type}
               </h3>
               <div className="flex items-end">
-                <span className="text-4xl text-[#151515] font-bold">{plan.name}</span>
+                <span className="text-4xl text-[#151515] font-bold">
+                  {plan.name}
+                </span>
                 <span className="text-gray-500 ml-1">{plan.price}</span>
               </div>
               <p className="text-sm text-gray-600 mt-2">{plan.description}</p>
@@ -154,6 +166,7 @@ const Pricing: React.FC = () => {
 
             <div className="mt-8">
               <button
+                onClick={handleRedirect}
                 className={`w-full py-3 px-4 rounded-md font-medium ${
                   plan.type === "Pro"
                     ? "bg-[#00A63E] hover:bg-green-600 text-white"

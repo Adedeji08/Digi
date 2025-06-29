@@ -153,13 +153,13 @@ const StepTwo = ({ userRole, userData, onUpdateData, onNext, onBack }: any) => {
                 </div>
               </button>
             ))
-          : educatorOptions.map((label) => (
+          : educatorOptions.map((label, id) => (
               <button
                 key={label}
                 onClick={() => handleEducatorSelection(label)}
                 className={classNames(
                   "w-full px-4 py-3 border text-[#4A5565] text-[14px] rounded-[8px] text-left transition",
-                  selectedGoals === label
+                  selectedExperience === label
                     ? "border-blue-600 bg-blue-50"
                     : "border-[#E2E8F0] hover:border-blue-500"
                 )}
