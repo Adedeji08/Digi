@@ -1,11 +1,11 @@
 import DashboardOverview from "../pages/dashboard";
 import AuthGuard from "../utils/route-guard/auth-guard";
 import Mainlayout from "../components/layouts/index";
-import CoursesPage from "../pages/courses/learner";
 import CourseOverview from "../pages/courses";
 import ExploreCourses from "../pages/courses/learner/details";
 import CreateCourses from "../pages/courses/educator/create-courses";
 import CourseAnalytics from "../pages/courses/educator/analytics";
+import TotalCourseAnalytics from "../pages/analytics";
 
 interface RouteConfig {
   path: string;
@@ -71,8 +71,12 @@ const MainRoutes = [
         element: <CreateCourses />,
       },
         {
-        path: "/course-analytics",
+        path: "/course-analytics/:id",
         element: <CourseAnalytics />,
+      },
+       {
+        path: "/analytics",
+        element: <TotalCourseAnalytics />,
       },
     ],
   },

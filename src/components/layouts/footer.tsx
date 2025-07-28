@@ -114,7 +114,7 @@ const Footer: React.FC = () => {
               <a
                 href="https://www.tiktok.com/@mysurfspot"
                 className="text-white hover:text-white/80 transition-colors"
-                 target="_blank"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 <svg
@@ -138,43 +138,45 @@ const Footer: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Courses Section */}
               <FooterSection title="Courses">
-                <FooterLink href="/#courses/web-development">
-                  Web Development
-                </FooterLink>
-                <FooterLink href="/#courses/data-science">
-                  Data Science
-                </FooterLink>
-                <FooterLink href="/#courses/digital-marketing">
-                  Digital Marketing
-                </FooterLink>
-                <FooterLink href="/#courses/business">Business</FooterLink>
-                <FooterLink href="/#courses/design">Design</FooterLink>
+                <FooterLink href="/signup">Web Development</FooterLink>
+                <FooterLink href="/signup">Data Science</FooterLink>
+                <FooterLink href="/signup">Digital Marketing</FooterLink>
+                <FooterLink href="/signup">Business</FooterLink>
+                <FooterLink href="/signup">Design</FooterLink>
               </FooterSection>
 
               {/* About Section */}
               <FooterSection title="About">
-                <FooterLink href="/#about/our-story">Our Story</FooterLink>
-                <FooterLink href="/#about/careers">
+                <FooterLink href="https://surfspotonline.com/AboutUs">
+                  Our Story
+                </FooterLink>
+                <FooterLink href="https://surfspotonline.com/Careers">
                   Careers at Digicademic
                 </FooterLink>
-                <FooterLink href="/#about/blog">Digicademic Blog</FooterLink>
-                <FooterLink href="/#about/press">Press</FooterLink>
-                <FooterLink href="/#about/partners">Partners</FooterLink>
+                <FooterLink href="https://surfspotonline.com/Events">
+                  Digicademic Blog
+                </FooterLink>
+                <FooterLink href="https://surfspotonline.com/Events">
+                  Press
+                </FooterLink>
+                <FooterLink href="https://surfspotonline.com">
+                  Partners
+                </FooterLink>
               </FooterSection>
 
               {/* Support Section */}
               <FooterSection title="Support">
-                <FooterLink href="/#support/help-center">
+                <FooterLink href="https://surfspotonline.com">
                   Help Center
                 </FooterLink>
-                <FooterLink href="/#support/contact-us">Contact Us</FooterLink>
-                <FooterLink href="/#support/privacy-policy">
+                 <FooterLink href="https://surfspotonline.com/ContactUs">Contact Us</FooterLink>
+                  <FooterLink href="https://surfspotonline.com/PrivacyPolicy">
                   Privacy Policy
                 </FooterLink>
-                <FooterLink href="/#support/terms-of-service">
+                  <FooterLink href="https://surfspotonline.com/TermsOfService">
                   Terms of Service
                 </FooterLink>
-                <FooterLink href="/#support/accessibility">
+                <FooterLink href="https://surfspotonline.com">
                   Accessibility
                 </FooterLink>
               </FooterSection>

@@ -16,19 +16,65 @@ import { Link } from "react-router-dom";
 interface UserProfile {
   profile: Profile | null;
 }
+type TabKey = "Today" | "Last 7 days" | "Last 30 days" | "Custom range";
+
+const statsData: Record<
+  TabKey,
+  {
+    students: number;
+    courses: number;
+    views: number;
+    earnings: number;
+  }
+> = {
+  Today: {
+    students: 820,
+    courses: 3,
+    views: 1480,
+    earnings: 320000,
+  },
+  "Last 7 days": {
+    students: 1245,
+    courses: 3,
+    views: 2456,
+    earnings: 400000,
+  },
+  "Last 30 days": {
+    students: 2850,
+    courses: 5,
+    views: 7150,
+    earnings: 750000,
+  },
+  "Custom range": {
+    students: 1090,
+    courses: 2,
+    views: 1980,
+    earnings: 730000,
+  },
+};
+
 const Educator: React.FC<UserProfile> = ({ profile }) => {
-  const [activeTab, setActiveTab] = useState("Last 7 days");
+  const [activeTab, setActiveTab] = useState<TabKey>("Last 7 days");
+  const [stats, setStats] = useState(statsData["Last 7 days"]);
   const [isLoading, setIsLoading] = useState(false);
-  const tabs = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
-  const handleTabChange = async (tab: string) => {
+  const tabs: TabKey[] = [
+    "Today",
+    "Last 7 days",
+    "Last 30 days",
+    "Custom range",
+  ];
+
+  const handleTabChange = async (tab: TabKey) => {
     setIsLoading(true);
     setActiveTab(tab);
 
-    // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 500));
+
+    setStats(statsData[tab]); // ✅ no TS error now
 
     setIsLoading(false);
   };
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Header */}
@@ -56,7 +102,10 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
           <h2 className="text-xl font-bold mb-4">
             Share your expertise with students around the world.
           </h2>
-          <Link to='/create-courses' className="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors">
+          <Link
+            to="/create-courses"
+            className="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors"
+          >
             Create new course
           </Link>
         </div>
@@ -85,7 +134,6 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
         ))}
       </div>
 
-      {/* Stats Grid */}
       <div className="lg:grid lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-xl p-6 shadow-sm border">
           <div className="flex justify-between items-center gap-3 mb-2">
@@ -93,7 +141,7 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
             <TotalIcon />
           </div>
           <div className="text-2xl justify-between font-bold text-gray-900 mb-1">
-            1,245
+            {stats.students.toLocaleString()}
           </div>
           <div className="text-sm text-gray-500">↗ +18.2% vs last period</div>
         </div>
@@ -103,7 +151,10 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
             <span className="text-sm text-gray-600">Total courses</span>
             <TCourses />
           </div>
-          <div className="text-2xl font-bold text-gray-900 mb-1">3</div>
+          <div className="text-2xl font-bold text-gray-900 mb-1">
+            {" "}
+            {stats.courses}
+          </div>
           <div className="text-sm text-gray-500">↗ 0% vs last period</div>
         </div>
 
@@ -112,7 +163,10 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
             <span className="text-sm text-gray-600">Total course views</span>
             <TViews />
           </div>
-          <div className="text-2xl font-bold text-gray-900 mb-1">2,456</div>
+          <div className="text-2xl font-bold text-gray-900 mb-1">
+            {" "}
+            {stats.views.toLocaleString()}
+          </div>
           <div className="text-sm text-gray-500">↗ +1% vs last period</div>
         </div>
 
@@ -121,7 +175,10 @@ const Educator: React.FC<UserProfile> = ({ profile }) => {
             <span className="text-sm text-gray-600">Total earnings</span>
             <TEarn />
           </div>
-          <div className="text-2xl font-bold text-gray-900 mb-1">$1000.57</div>
+          <div className="text-2xl font-bold text-gray-900 mb-1">
+            {" "}
+            ₦{stats.earnings.toLocaleString()}
+          </div>
           <div className="text-sm text-gray-500">↗ +185.1% vs last period</div>
         </div>
       </div>

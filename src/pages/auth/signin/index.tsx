@@ -6,7 +6,7 @@ import Input from "../../../components/input";
 import { Controller, useForm } from "react-hook-form";
 import { showToast } from "../../../components/toast";
 import useRequest from "../../../components/hooks/use-req";
-import { CloseEye, GoogleIcon, OpenEye } from "../../../assets/icons";
+import { CloseEye, OpenEye } from "../../../assets/icons";
 import Button from "../../../components/button";
 import { ClockLoader } from "react-spinners";
 

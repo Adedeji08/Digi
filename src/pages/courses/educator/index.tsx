@@ -81,8 +81,8 @@ const coursesData: Course[] = [
 const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
-  function courseAnalytics() {
-    navigate("/course-analytics");
+  function courseAnalytics(id: string) {
+    navigate(`/course-analytics/${id}`);
   }
   return (
     <div className="rounded-lg shadow-sm border border-gray-200  overflow-hidden hover:shadow-md transition-shadow duration-200">
@@ -99,7 +99,7 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
             {isMenuOpen && (
               <div className=" bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-10 w-40">
                 <button
-                  onClick={courseAnalytics}
+                  onClick={() => courseAnalytics(course.id)}
                   className="w-full flex gap-2 px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
                 >
                   <svg
@@ -177,9 +177,12 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
 
         {/* Edit Button */}
         <div className="flex gap-2 justify-between mt-3">
-          <Link to={'/create-courses'} className="w-full border h-[40px] text-[#1447E6] border-[#8EC5FF] py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center font-medium text-sm">
+          <button
+            onClick={() => courseAnalytics(course.id)}
+            className="w-full border h-[40px] text-[#1447E6] border-[#8EC5FF] py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center font-medium text-sm"
+          >
             Edit course
-          </Link>
+          </button>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="hover:bg-gray-100 rounded-full transition-colors"

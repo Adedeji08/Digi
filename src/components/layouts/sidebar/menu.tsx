@@ -121,7 +121,7 @@ const Menu: React.FC = () => {
       label: "Live classes",
     },
     {
-      to: "/#analytics",
+      to: "/analytics",
       icon: <BarChart3 size={20} />,
       label: "Analytics",
     },
