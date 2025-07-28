@@ -1,24 +1,43 @@
 import React from "react";
 import { ArrowUp, TotalIcon } from "../../../../assets/icons";
 
-const CourseMetrics = () => {
+interface MetricsData {
+  totalStudents: number;
+  totalStudentsGrowth: string;
+  completionRate: number;
+  completionRateGrowth: string;
+  engagementScore: number;
+  engagementScoreGrowth: string;
+  averageRating: number;
+}
+
+interface CourseMetricsProps {
+  metrics: MetricsData;
+  isLoading: boolean;
+}
+
+const CourseMetrics: React.FC<CourseMetricsProps> = ({ metrics, isLoading }) => {
   return (
     <div className="lg:grid lg:grid-cols-4 gap-6 mb-8">
-      <div className="bg-white rounded-xl p-6 shadow-sm border">
+      <div className={`bg-white rounded-xl p-6 shadow-sm border transition-opacity ${isLoading ? 'opacity-50' : ''}`}>
         <div className="flex justify-between items-center gap-3 mb-2">
           <span className="text-sm text-gray-600">Total students</span>
           <TotalIcon />
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          45
+          {isLoading ? (
+            <div className="animate-pulse bg-gray-200 h-8 w-12 rounded"></div>
+          ) : (
+            metrics.totalStudents
+          )}
           <span className="text-[#719581] mt-2 text-xs flex">
-            <ArrowUp /> +12%
+            <ArrowUp /> {isLoading ? '...' : metrics.totalStudentsGrowth}
           </span>
         </div>
         <div className="text-sm text-gray-500">Total enrolled students</div>
       </div>
 
-      <div className="bg-white  rounded-xl mt-3 lg:mt-0 p-6 shadow-sm border">
+      <div className={`bg-white rounded-xl mt-3 lg:mt-0 p-6 shadow-sm border transition-opacity ${isLoading ? 'opacity-50' : ''}`}>
         <div className="flex justify-between items-center gap-3 mb-2">
           <span className="text-sm text-gray-600">Completion rate</span>
           <svg
@@ -36,9 +55,13 @@ const CourseMetrics = () => {
           </svg>
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          68%
+          {isLoading ? (
+            <div className="animate-pulse bg-gray-200 h-8 w-16 rounded"></div>
+          ) : (
+            `${metrics.completionRate}%`
+          )}
           <span className="text-[#719581] mt-2 text-xs flex">
-            <ArrowUp /> +5%
+            <ArrowUp /> {isLoading ? '...' : metrics.completionRateGrowth}
           </span>
         </div>
         <div className="text-sm text-gray-500">
@@ -46,7 +69,7 @@ const CourseMetrics = () => {
         </div>
       </div>
 
-      <div className="bg-white mt-3 lg:mt-0 rounded-xl p-6 shadow-sm border">
+      <div className={`bg-white mt-3 lg:mt-0 rounded-xl p-6 shadow-sm border transition-opacity ${isLoading ? 'opacity-50' : ''}`}>
         <div className="flex justify-between items-center gap-3 mb-2">
           <span className="text-sm text-gray-600">Engagement score</span>
           <svg
@@ -64,9 +87,13 @@ const CourseMetrics = () => {
           </svg>
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          8.4
+          {isLoading ? (
+            <div className="animate-pulse bg-gray-200 h-8 w-12 rounded"></div>
+          ) : (
+            metrics.engagementScore
+          )}
           <span className="text-[#719581] mt-2 text-xs flex">
-            <ArrowUp /> +0.6%
+            <ArrowUp /> {isLoading ? '...' : metrics.engagementScoreGrowth}
           </span>
         </div>
         <div className="text-sm text-gray-500">
@@ -74,7 +101,7 @@ const CourseMetrics = () => {
         </div>
       </div>
 
-      <div className="bg-white mt-3 lg:mt-0 rounded-xl p-6 shadow-sm border">
+      <div className={`bg-white mt-3 lg:mt-0 rounded-xl p-6 shadow-sm border transition-opacity ${isLoading ? 'opacity-50' : ''}`}>
         <div className="flex justify-between items-center gap-3 mb-2">
           <span className="text-sm text-gray-600">Average rating</span>
           <svg
@@ -91,7 +118,13 @@ const CourseMetrics = () => {
             />
           </svg>
         </div>
-        <div className="text-2xl font-bold text-gray-900 mb-1">4.7</div>
+        <div className="text-2xl font-bold text-gray-900 mb-1">
+          {isLoading ? (
+            <div className="animate-pulse bg-gray-200 h-8 w-12 rounded"></div>
+          ) : (
+            metrics.averageRating
+          )}
+        </div>
         <div className="text-sm text-gray-500">From 27 reviews</div>
       </div>
     </div>

@@ -1,15 +1,355 @@
 import React, { useState } from "react";
 import CourseMetrics from "./course-stat";
-import StudentDashboard from "../../../../components/charts/line-chart";
-import StudentActivityChart from "../../../../components/charts/bar-chart";
-import { AnalyticsData } from "../../../../components/types";
 import CourseTable from "./course-table";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import {
+  Academy,
+  Digital,
+  Funda,
+  Javascript,
+  Machine,
+  Respon,
+} from "../../../../assets/icons";
+import StudentDashboard from "./line-chart";
+import StudentActivityChart from "./bar-chart";
+
+interface Course {
+  id: string;
+  title: string;
+  image: any;
+  students: number;
+  lastUpdated: string;
+  category:
+    | "design"
+    | "development"
+    | "marketing"
+    | "psychology"
+    | "architecture";
+}
+
+interface MetricsData {
+  totalStudents: number;
+  totalStudentsGrowth: string;
+  completionRate: number;
+  completionRateGrowth: string;
+  engagementScore: number;
+  engagementScoreGrowth: string;
+  averageRating: number;
+}
+
+interface ChartData {
+  enrollmentData: number[];
+  enrollmentLabels: string[];
+  completionRateData: {
+    completed: number;
+    inProgress: number;
+    notStarted: number;
+  };
+}
+
+const coursesData: Course[] = [
+  {
+    id: "1",
+    title: "UX Design Fundamentals",
+    image: <Funda />,
+    students: 92,
+    lastUpdated: "May 24, 2024",
+    category: "design",
+  },
+  {
+    id: "2",
+    title: "Responsive Web Design",
+    image: <Respon />,
+    students: 34,
+    lastUpdated: "April 28, 2024",
+    category: "development",
+  },
+  {
+    id: "3",
+    title: "JavaScript Fundamentals",
+    image: <Javascript />,
+    students: 153,
+    lastUpdated: "May 8, 2024",
+    category: "development",
+  },
+  {
+    id: "4",
+    title: "Digital Marketing Essentials",
+    image: <Digital />,
+    students: 193,
+    lastUpdated: "March 15, 2024",
+    category: "marketing",
+  },
+  {
+    id: "5",
+    title: "The Psychology of UX: Designing for Human Behaviour",
+    image: <Academy />,
+    students: 234,
+    lastUpdated: "April 2, 2024",
+    category: "psychology",
+  },
+  {
+    id: "6",
+    title: "Information Architecture for Seamless User Flows",
+    image: <Machine />,
+    students: 34,
+    lastUpdated: "April 3, 2024",
+    category: "architecture",
+  },
+];
+
+// Mock data for different time periods
+const mockDataByPeriod = {
+  Today: {
+    metrics: {
+      totalStudents: 45,
+      totalStudentsGrowth: "+2%",
+      completionRate: 68,
+      completionRateGrowth: "+1%",
+      engagementScore: 8.4,
+      engagementScoreGrowth: "+0.1%",
+      averageRating: 4.7,
+    },
+    chartData: {
+      enrollmentData: [45],
+      enrollmentLabels: ["Today"],
+      completionRateData: {
+        completed: 68,
+        inProgress: 24,
+        notStarted: 8,
+      },
+    },
+    tableData: [
+      {
+        _id: "1",
+        lesson: "Introduction to UX Design",
+        views: "12",
+        avg: 8.24,
+        completion: "100%",
+        rating: "4.8",
+      },
+      {
+        _id: "2",
+        lesson: "User Research Methods",
+        views: "10",
+        avg: 12.05,
+        completion: "93%",
+        rating: "4.8",
+      },
+      {
+        _id: "3",
+        lesson: "Creating User Personas",
+        views: "8",
+        avg: 15.32,
+        completion: "86%",
+        rating: "4.9",
+      },
+    ],
+  },
+  "Last 7 days": {
+    metrics: {
+      totalStudents: 45,
+      totalStudentsGrowth: "+12%",
+      completionRate: 68,
+      completionRateGrowth: "+5%",
+      engagementScore: 8.4,
+      engagementScoreGrowth: "+0.6%",
+      averageRating: 4.7,
+    },
+    chartData: {
+      enrollmentData: [22, 26, 32, 42, 37, 55, 45],
+      enrollmentLabels: [
+        "Day 1",
+        "Day 2",
+        "Day 3",
+        "Day 4",
+        "Day 5",
+        "Day 6",
+        "Day 7",
+      ],
+      completionRateData: {
+        completed: 68,
+        inProgress: 24,
+        notStarted: 8,
+      },
+    },
+    tableData: [
+      {
+        _id: "1",
+        lesson: "Introduction to UX Design",
+        views: "42",
+        avg: 8.24,
+        completion: "100%",
+        rating: "4.8",
+      },
+      {
+        _id: "2",
+        lesson: "User Research Methods",
+        views: "39",
+        avg: 12.05,
+        completion: "93%",
+        rating: "4.8",
+      },
+      {
+        _id: "3",
+        lesson: "Creating User Personas",
+        views: "36",
+        avg: 15.32,
+        completion: "86%",
+        rating: "4.9",
+      },
+      {
+        _id: "4",
+        lesson: "Wireframing Basics",
+        views: "33",
+        avg: 18.47,
+        completion: "79%",
+        rating: "4.7",
+      },
+      {
+        _id: "5",
+        lesson: "Prototyping Your Design",
+        views: "28",
+        avg: 14.12,
+        completion: "67%",
+        rating: "4.5",
+      },
+    ],
+  },
+  "Last 30 days": {
+    metrics: {
+      totalStudents: 158,
+      totalStudentsGrowth: "+28%",
+      completionRate: 72,
+      completionRateGrowth: "+8%",
+      engagementScore: 8.7,
+      engagementScoreGrowth: "+1.2%",
+      averageRating: 4.8,
+    },
+    chartData: {
+      enrollmentData: [
+        12, 18, 25, 32, 28, 45, 52, 48, 65, 78, 85, 92, 105, 118, 125, 132, 148,
+        155, 158,
+      ],
+      enrollmentLabels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+      completionRateData: {
+        completed: 72,
+        inProgress: 20,
+        notStarted: 8,
+      },
+    },
+    tableData: [
+      {
+        _id: "1",
+        lesson: "Introduction to UX Design",
+        views: "156",
+        avg: 8.24,
+        completion: "100%",
+        rating: "4.8",
+      },
+      {
+        _id: "2",
+        lesson: "User Research Methods",
+        views: "142",
+        avg: 12.05,
+        completion: "95%",
+        rating: "4.9",
+      },
+      {
+        _id: "3",
+        lesson: "Creating User Personas",
+        views: "128",
+        avg: 15.32,
+        completion: "88%",
+        rating: "4.8",
+      },
+      {
+        _id: "4",
+        lesson: "Wireframing Basics",
+        views: "115",
+        avg: 18.47,
+        completion: "82%",
+        rating: "4.7",
+      },
+      {
+        _id: "5",
+        lesson: "Prototyping Your Design",
+        views: "98",
+        avg: 14.12,
+        completion: "75%",
+        rating: "4.6",
+      },
+    ],
+  },
+  "Custom range": {
+    metrics: {
+      totalStudents: 89,
+      totalStudentsGrowth: "+18%",
+      completionRate: 71,
+      completionRateGrowth: "+7%",
+      engagementScore: 8.5,
+      engagementScoreGrowth: "+0.8%",
+      averageRating: 4.7,
+    },
+    chartData: {
+      enrollmentData: [15, 22, 35, 48, 62, 75, 89],
+      enrollmentLabels: [
+        "Period 1",
+        "Period 2",
+        "Period 3",
+        "Period 4",
+        "Period 5",
+        "Period 6",
+        "Period 7",
+      ],
+      completionRateData: {
+        completed: 71,
+        inProgress: 22,
+        notStarted: 7,
+      },
+    },
+    tableData: [
+      {
+        _id: "1",
+        lesson: "Introduction to UX Design",
+        views: "78",
+        avg: 8.24,
+        completion: "100%",
+        rating: "4.8",
+      },
+      {
+        _id: "2",
+        lesson: "User Research Methods",
+        views: "72",
+        avg: 12.05,
+        completion: "94%",
+        rating: "4.8",
+      },
+      {
+        _id: "3",
+        lesson: "Creating User Personas",
+        views: "65",
+        avg: 15.32,
+        completion: "87%",
+        rating: "4.9",
+      },
+      {
+        _id: "4",
+        lesson: "Wireframing Basics",
+        views: "58",
+        avg: 18.47,
+        completion: "80%",
+        rating: "4.7",
+      },
+    ],
+  },
+};
 
 const CourseAnalytics = () => {
   const [activeTab, setActiveTab] = useState("Last 7 days");
   const [isLoading, setIsLoading] = useState(false);
   const tabs = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
+
   const handleTabChange = async (tab: string) => {
     setIsLoading(true);
     setActiveTab(tab);
@@ -19,48 +359,17 @@ const CourseAnalytics = () => {
 
     setIsLoading(false);
   };
-  const [tableData, setTableData] = React.useState<AnalyticsData[]>([
-    {
-      _id: "1",
-      lesson: "Introduction to UX Design",
-      views: "42",
-      avg: 8.24,
-      completion: "100%",
-      rating: "4.8",
-    },
-    {
-      _id: "2",
-      lesson: "User Research Methods",
-      views: "39",
-      avg: 12.05,
-      completion: "93%",
-      rating: "4.8",
-    },
-    {
-      _id: "3",
-      lesson: "Creating User Personas",
-      views: "36",
-      avg: 15.32,
-      completion: "86%",
-      rating: "4.9",
-    },
-    {
-      _id: "4",
-      lesson: "Wireframing Basics",
-      views: "33",
-      avg: 18.47,
-      completion: "79%",
-      rating: "4.7",
-    },
-    {
-      _id: "5",
-      lesson: "Prototyping Your Design",
-      views: "28",
-      avg: 14.12,
-      completion: "67%",
-      rating: "4.5",
-    },
-  ]);
+
+  const { id } = useParams<{ id: string }>();
+  const course = coursesData.find((c) => c.id === id);
+
+  // Get current data based on active tab
+  const currentData =
+    mockDataByPeriod[activeTab as keyof typeof mockDataByPeriod];
+
+  if (!course) {
+    return <div className="p-6 text-red-500">Course not found.</div>;
+  }
 
   return (
     <div className="p-6">
@@ -90,7 +399,7 @@ const CourseAnalytics = () => {
                 />
               </svg>
             </Link>
-            UX Design Fundamentals
+            {course?.title}
           </h1>
           <p className="text-gray-600 mt-3">
             Here's what's happening with your courses today.
@@ -137,13 +446,21 @@ const CourseAnalytics = () => {
           </button>
         </section>
       </div>
-      <CourseMetrics />
 
-      <StudentDashboard />
+      {/* Pass the current data to components */}
+      <CourseMetrics metrics={currentData.metrics} isLoading={isLoading} />
 
-      <StudentActivityChart />
+      <StudentDashboard
+        chartData={currentData.chartData}
+        isLoading={isLoading}
+      />
 
-      <CourseTable data={tableData} />
+      <StudentActivityChart
+        chartData={currentData.chartData}
+        isLoading={isLoading}
+      />
+
+      <CourseTable data={currentData.tableData} isLoading={isLoading} />
     </div>
   );
 };
