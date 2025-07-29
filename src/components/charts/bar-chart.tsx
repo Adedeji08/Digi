@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import * as echarts from 'echarts';
+import React, { useEffect, useRef } from "react";
+import * as echarts from "echarts";
 
 interface StudentActivityData {
   date: string;
@@ -10,12 +10,14 @@ const StudentActivityChart: React.FC = () => {
   const chartRef = useRef<HTMLDivElement>(null);
 
   const data: StudentActivityData[] = [
-    { date: '19 Mar', students: 58 },
-    { date: '20 Mar', students: 27 },
-    { date: '21 Mar', students: 38 },
-    { date: '22 Mar', students: 47 },
-    { date: '23 Mar', students: 36 },
-    { date: '24 Mar', students: 66 }
+    { date: "1 June", students: 400 },
+    { date: "6 June", students: 800 },
+    { date: "15 June", students: 300 },
+    { date: "22 June", students: 100 },
+    { date: "5 July", students: 600 },
+    { date: "17 July", students: 1240 },
+    { date: "20 July", students: 1240 },
+    { date: "28 July", students: 1240 },
   ];
 
   useEffect(() => {
@@ -25,98 +27,98 @@ const StudentActivityChart: React.FC = () => {
 
     const option = {
       title: {
-        text: 'Student activity',
+        text: "Student activity",
         left: 0,
         top: 0,
         textStyle: {
           fontSize: 18,
           fontWeight: 600,
-          color: '#374151',
-          fontFamily: 'system-ui, -apple-system, sans-serif'
-        }
+          color: "#374151",
+          fontFamily: "system-ui, -apple-system, sans-serif",
+        },
       },
       grid: {
-        left: '8%',
-        right: '4%',
-        bottom: '15%',
-        top: '20%',
-        containLabel: true
+        left: "8%",
+        right: "4%",
+        bottom: "15%",
+        top: "20%",
+        containLabel: true,
       },
       xAxis: {
-        type: 'category',
-        data: data.map(item => item.date),
+        type: "category",
+        data: data.map((item) => item.date),
         axisLine: {
-          show: false
+          show: false,
         },
         axisTick: {
-          show: false
+          show: false,
         },
         axisLabel: {
-          color: '#6B7280',
+          color: "#6B7280",
           fontSize: 12,
-          fontFamily: 'system-ui, -apple-system, sans-serif'
-        }
+          fontFamily: "system-ui, -apple-system, sans-serif",
+        },
       },
       yAxis: {
-        type: 'value',
+        type: "value",
         min: 0,
         max: 90,
         interval: 15,
         axisLine: {
-          show: false
+          show: false,
         },
         axisTick: {
-          show: false
+          show: false,
         },
         axisLabel: {
-          color: '#6B7280',
+          color: "#6B7280",
           fontSize: 12,
-          fontFamily: 'system-ui, -apple-system, sans-serif'
+          fontFamily: "system-ui, -apple-system, sans-serif",
         },
         splitLine: {
           lineStyle: {
-            color: '#F3F4F6',
-            width: 1
-          }
-        }
+            color: "#F3F4F6",
+            width: 1,
+          },
+        },
       },
       series: [
         {
-          name: 'Students',
-          type: 'bar',
-          data: data.map(item => item.students),
+          name: "Students",
+          type: "bar",
+          data: data.map((item) => item.students),
           itemStyle: {
-            color: '#69E3EF',
-            borderRadius: [2, 2, 0, 0]
+            color: "#69E3EF",
+            borderRadius: [2, 2, 0, 0],
           },
-          barWidth: '60%'
-        }
+          barWidth: "60%",
+        },
       ],
       legend: {
-        data: ['Students'],
+        data: ["Students"],
         left: 0,
         top: 30,
         itemWidth: 12,
         itemHeight: 12,
         textStyle: {
-          color: '#06B6D4',
+          color: "#06B6D4",
           fontSize: 12,
-          fontFamily: 'system-ui, -apple-system, sans-serif'
+          fontFamily: "system-ui, -apple-system, sans-serif",
         },
-        icon: 'rect'
+        icon: "rect",
       },
       tooltip: {
-        trigger: 'axis',
-        backgroundColor: '#374151',
-        borderColor: '#374151',
+        trigger: "axis",
+        backgroundColor: "#374151",
+        borderColor: "#374151",
         textStyle: {
-          color: '#FFFFFF'
+          color: "#FFFFFF",
         },
         formatter: (params: any) => {
           const data = params[0];
           return `${data.name}<br/>${data.seriesName}: ${data.value}`;
-        }
-      }
+        },
+      },
     };
 
     chart.setOption(option);
@@ -125,21 +127,17 @@ const StudentActivityChart: React.FC = () => {
       chart.resize();
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
       chart.dispose();
     };
   }, []);
 
   return (
     <div className="w-full mx-auto p-6 border rounded-lg lg:-mt-24 mt-8 bg-white">
-      <div 
-        ref={chartRef} 
-        className="w-full"
-        style={{ minHeight: '400px' }}
-      />
+      <div ref={chartRef} className="w-full" style={{ minHeight: "400px" }} />
     </div>
   );
 };

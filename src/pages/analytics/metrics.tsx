@@ -10,7 +10,7 @@ const CourseMetrics = () => {
           <TotalIcon />
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          25k
+          25,712
         </div>
         <div className="text-sm text-gray-500">Total enrolled students</div>
       </div>
@@ -33,7 +33,7 @@ const CourseMetrics = () => {
           </svg>
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          500+
+          508
         </div>
         <div className="text-sm text-gray-500">Total expert instructors</div>
       </div>
@@ -56,14 +56,14 @@ const CourseMetrics = () => {
           </svg>
         </div>
         <div className="text-2xl flex gap-3 font-bold text-gray-900 mb-1">
-          1,200+
+          1,217
         </div>
         Total courses on Digicademic
       </div>
 
       <div className="bg-white mt-3 lg:mt-0 rounded-xl p-6 shadow-sm border">
         <div className="flex justify-between items-center gap-3 mb-2">
-          <span className="text-sm text-gray-600">African Countries</span>
+          <span className="text-sm text-gray-600">All students</span>
           <svg
             width="32"
             height="32"
@@ -78,8 +78,8 @@ const CourseMetrics = () => {
             />
           </svg>
         </div>
-        <div className="text-2xl font-bold text-gray-900 mb-1">25+</div>
-        <div className="text-sm text-gray-500">Total numbers of African countries</div>
+        <div className="text-2xl font-bold text-gray-900 mb-1">117,602</div>
+        <div className="text-sm text-gray-500">Active + Inactive</div>
       </div>
     </div>
   );
