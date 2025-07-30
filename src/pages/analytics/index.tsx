@@ -35,7 +35,7 @@ const TotalCourseAnalytics = () => {
       views: "19000",
       avg: 89.05,
       completion: "93%",
-      rating: "4.8",
+      rating: "5.8",
     },
     {
       _id: "3",
@@ -43,7 +43,7 @@ const TotalCourseAnalytics = () => {
       views: "36000",
       avg: 150.32,
       completion: "86%",
-      rating: "4.9",
+      rating: "7.9",
     },
     {
       _id: "4",
@@ -51,7 +51,7 @@ const TotalCourseAnalytics = () => {
       views: "23000",
       avg: 180.47,
       completion: "79%",
-      rating: "4.7",
+      rating: "8.7",
     },
     {
       _id: "5",
@@ -59,7 +59,7 @@ const TotalCourseAnalytics = () => {
       views: "28000",
       avg: 140.12,
       completion: "67%",
-      rating: "4.5",
+      rating: "6.5",
     },
   ]);
 

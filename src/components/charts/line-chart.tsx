@@ -52,22 +52,14 @@ const StudentDashboard: React.FC = () => {
         },
         yAxis: {
           type: "value",
-          min: 0,
-          max: 75,
-          interval: 15,
-          axisTick: {
-            show: false,
-          },
-          axisLine: {
-            show: false,
-          },
+          axisTick: { show: false },
+          axisLine: { show: false },
           axisLabel: {
             color: "#666",
             fontSize: 12,
+            formatter: (value: number) => value.toLocaleString(),
           },
-          splitLine: {
-            show: false,
-          },
+          splitLine: { show: false },
         },
         series: [
           {

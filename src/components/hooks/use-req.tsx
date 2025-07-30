@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { showToast } from "../toast";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL || "http://54.171.77.188/api/v1";
+  process.env.REACT_APP_BACKEND_URL || "https://elearning.surfspot.com.ng/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(

@@ -35,7 +35,7 @@ const SideImage = () => {
               </svg>
 
               <div>
-                <p className="font-semibold text-blue-900">29,000+ Learners</p>
+                <p className="font-semibold text-blue-900">25,000+ Learners</p>
                 <p className="text-xs text-blue-700">
                   Join our growing community
                 </p>
@@ -58,7 +58,7 @@ const SideImage = () => {
               </svg>
 
               <div>
-                <p className="font-semibold text-blue-900">1,300+ Courses</p>
+                <p className="font-semibold text-blue-900">1,200+ Courses</p>
                 <p className="text-xs text-blue-700">Learn at your own pace</p>
               </div>
             </div>
