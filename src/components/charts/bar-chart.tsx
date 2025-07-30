@@ -15,7 +15,7 @@ const StudentActivityChart: React.FC = () => {
     { date: "15 June", students: 300 },
     { date: "22 June", students: 100 },
     { date: "5 July", students: 600 },
-    { date: "17 July", students: 1240 },
+    { date: "17 July", students: 1047 },
     { date: "20 July", students: 1240 },
     { date: "28 July", students: 1240 },
   ];
@@ -61,9 +61,6 @@ const StudentActivityChart: React.FC = () => {
       },
       yAxis: {
         type: "value",
-        min: 0,
-        max: 90,
-        interval: 15,
         axisLine: {
           show: false,
         },
@@ -74,6 +71,7 @@ const StudentActivityChart: React.FC = () => {
           color: "#6B7280",
           fontSize: 12,
           fontFamily: "system-ui, -apple-system, sans-serif",
+          formatter: (value: number) => value.toLocaleString(), // optional: for comma-separated numbers
         },
         splitLine: {
           lineStyle: {
@@ -107,6 +105,12 @@ const StudentActivityChart: React.FC = () => {
         },
         icon: "rect",
       },
+      // label: {
+      //   show: true,
+      //   position: "top",
+      //   color: "#374151",
+      //   fontSize: 12,
+      // },
       tooltip: {
         trigger: "axis",
         backgroundColor: "#374151",
