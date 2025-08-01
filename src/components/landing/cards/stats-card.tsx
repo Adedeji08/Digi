@@ -24,7 +24,7 @@ const StatsCard: React.FC = () => {
     },
     {
       id: 2,
-      count: "500+",
+      count: "508",
       label: "Expert Instructors",
       icon: (
         <svg
@@ -44,7 +44,7 @@ const StatsCard: React.FC = () => {
     },
     {
       id: 3,
-      count: "1,200+",
+      count: "1,217",
       label: "Courses on Digicademic",
       icon: (
         <svg
