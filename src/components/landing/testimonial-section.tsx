@@ -1,35 +1,56 @@
 import React from "react";
 import TestimonialCard from "./cards/testimonial-card";
-import {  Test1, Test2, Test3 } from "../../assets/icons";
+import { Test1, Test2, Test3 } from "../../assets/icons";
 
 const TestimonialsSection: React.FC = () => {
   const testimonials = [
     {
       quote:
-        "This platform has transformed my teaching approach. The courses are relevant to our African context and my students are more engaged than ever.",
-      name: "Amina Omar",
-      role: "High School Teacher",
-      location: "Cairo, Egypt",
+        "Digicademic, it has transformed our students' learning experience. Now, from lesson plans to assessments, everything is well-organised and accessible—even offline. This change has introduced greater consistency and boosted confidence within our team classrooms.",
+      name: "Prof. A.U. Oghenekaro",
+      role: "Director of ICT, University of Benin",
+      location: "Edo, Nigeria",
       rating: 5,
-      icon: <Test1 />,
     },
     {
       quote:
-        "I've completed three courses and already secured a better job. The skills I learned are exactly what employers are looking for!",
-      name: "Kwame Mensah",
-      role: "Software Developer",
-      location: "Accra, Ghana",
+        "As a rural school with limited infrastructure, Digicademic provided us with a digital leap. Our students now interact with real-time content and digital tools, making learning more engaging and prepared for the future.",
+      name: "Mrs. Hauwa Abubakar",
+      role: "Principal, Govt. Secondary School, Wukari",
+      location: "Taraba, Nigeria",
       rating: 5,
-      icon: <Test2 />,
     },
     {
       quote:
-        "As a working mother, the flexibility to learn at my own pace has been invaluable. The mobile app lets me study whenever I have free time.",
-      name: "Fatima Habwe",
-      role: "Healthcare Professional",
-      location: "Dar es Salaam, Tanzania",
+        "We’ve observed a notable increase in student participation and teacher efficiency since integrating Digicademic. It has made curriculum delivery more seamless and measurable.",
+      name: "Mr. Jide Adebayo",
+      role: "Director of Studies, Supreme Star College",
+      location: "Lagos, Nigeria",
       rating: 5,
-      icon: <Test3 />,
+    },
+    {
+      quote:
+        "Digicademic delivered technology right to our doorstep—literally. Our teachers now upload notes, give assignments, and track progress digitally. It's a game-changer for public education.",
+      name: "Mrs. Funmi Ogunlana",
+      role: "Principal, St. Paul’s Senior School",
+      location: "Osun, Nigeria",
+      rating: 5,
+    },
+    {
+      quote:
+        "With Digicademic, we have bridged the digital divide in our classrooms. Even in low-bandwidth situations, students learn at the same pace without disruption.",
+      name: "Rev. Fr. Emmanuel Uche",
+      role: "Administrator, Holy Child Seminary School",
+      location: "Abia, Nigeria",
+      rating: 5,
+    },
+    {
+      quote:
+        "Parents are now more involved in their children's academic life, thanks to Digicademic’s performance tracking tools. It has closed the communication gap between school and home.",
+      name: "Mrs. Florence Adeyemi",
+      role: "PTA Chair, Royal Scholars Academy",
+      location: "Ibadan, Nigeria",
+      rating: 5,
     },
   ];
 
@@ -55,7 +76,6 @@ const TestimonialsSection: React.FC = () => {
               role={testimonial.role}
               location={testimonial.location}
               rating={testimonial.rating}
-              icon={testimonial.icon}
             />
           ))}
         </div>

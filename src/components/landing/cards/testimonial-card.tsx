@@ -31,7 +31,6 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </div>
       <p className="text-gray-700 italic mb-6">"{quote}"</p>
       <div className="flex items-center">
-        <div className="w-10 h-10 rounded-full mr-4">{icon}</div>
         <div>
           <p className="font-medium">{name}</p>
           <p className="text-sm text-gray-600">
