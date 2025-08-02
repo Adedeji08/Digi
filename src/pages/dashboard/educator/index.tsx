@@ -29,25 +29,25 @@ const statsData: Record<
 > = {
   Today: {
     students: 820,
-    courses: 3,
+    courses: 8,
     views: 1480,
     earnings: 320000,
   },
   "Last 7 days": {
     students: 1245,
-    courses: 3,
+    courses: 13,
     views: 2456,
     earnings: 400000,
   },
   "Last 30 days": {
     students: 2850,
-    courses: 5,
+    courses: 1217,
     views: 7150,
     earnings: 750000,
   },
   "Custom range": {
     students: 1090,
-    courses: 2,
+    courses: 936,
     views: 1980,
     earnings: 730000,
   },
