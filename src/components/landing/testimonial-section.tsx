@@ -1,6 +1,6 @@
 import React from "react";
 import TestimonialCard from "./cards/testimonial-card";
-import { Test1, Test2, Test3 } from "../../assets/icons";
+
 
 const TestimonialsSection: React.FC = () => {
   const testimonials = [
